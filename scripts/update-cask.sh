@@ -4,7 +4,7 @@
 #
 #   ./scripts/update-cask.sh
 #
-# Danach installieren Nutzer mit:  brew install --cask gdennert/tap/shotwerk
+# Danach installieren Nutzer mit:  brew trust --cask gdennert/tap/shotwerk && brew install --cask gdennert/tap/shotwerk
 set -euo pipefail
 cd "$(dirname "$0")/.."
 

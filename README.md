@@ -29,8 +29,10 @@ Native Swift app for macOS 15 or later on Apple silicon.
 With [Homebrew](https://brew.sh):
 
 ```bash
-brew install --cask gdennert/tap/shotwerk
+brew trust --cask gdennert/tap/shotwerk && brew install --cask gdennert/tap/shotwerk
 ```
+
+Newer Homebrew versions only load casks from third-party taps after `brew trust`.
 
 Updates: `brew upgrade --cask shotwerk`. Or install manually:
 

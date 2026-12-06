@@ -188,7 +188,7 @@ body = f"""
   <ol class="steps">
     <li>Open <code>Shotwerk-{VERSION}.dmg</code> and drag <b>Shotwerk</b> onto the <b>Applications</b> folder.
     With <a href="https://brew.sh">Homebrew</a> a single line does the same:
-    <code>brew install --cask gdennert/tap/shotwerk</code></li>
+    <code>brew trust --cask gdennert/tap/shotwerk &amp;&amp; brew install --cask gdennert/tap/shotwerk</code></li>
     <li>Start Shotwerk from the Applications folder. A short welcome message shows the shortcuts; Shotwerk then
     appears as an icon in the menu bar. It has no Dock icon unless an editor window is open.</li>
     <li>The first capture asks for <b>Screen Recording</b> permission. Click <i>Open System Settings</i>, turn on
