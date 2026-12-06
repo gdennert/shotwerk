@@ -13,3 +13,6 @@ xcuserdata/
 
 # Erzeugtes HTML des Handbuchs (python3 docs/manual/build.py)
 docs/manual/manual.html
+
+# Lokale Planung (wöchentliche Auswertung der Issues)
+planning/

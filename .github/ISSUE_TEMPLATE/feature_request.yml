@@ -1,0 +1,20 @@
+name: Feature request
+description: Suggest an idea or improvement for Shotwerk
+labels: [enhancement]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: What would you like to do?
+      description: Describe the situation or problem – what are you trying to achieve?
+    validations:
+      required: true
+  - type: textarea
+    id: idea
+    attributes:
+      label: Your idea
+      description: How could Shotwerk help? Greenshot does it like this … is welcome, too.
+  - type: textarea
+    id: extra
+    attributes:
+      label: Anything else
