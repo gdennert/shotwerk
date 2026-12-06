@@ -26,6 +26,14 @@ Native Swift app for macOS 15 or later on Apple silicon.
 
 ## Installation
 
+With [Homebrew](https://brew.sh):
+
+```bash
+brew install --cask gdennert/tap/shotwerk
+```
+
+Updates: `brew upgrade --cask shotwerk`. Or install manually:
+
 1. Open `Shotwerk-1.0.dmg` and drag **Shotwerk** onto **Applications**.
 2. Start Shotwerk – it lives in the menu bar.
 3. The first capture asks for **Screen Recording** permission
@@ -40,6 +48,7 @@ Native Swift app for macOS 15 or later on Apple silicon.
 | `project.yml` | XcodeGen project definition (the Xcode project is generated from it) |
 | `scripts/install.sh` | Build a release, install it to /Applications and start it |
 | `scripts/release.sh` | Build, sign, notarize and package the DMG |
+| `scripts/update-cask.sh` | Update the Homebrew cask to the current DMG |
 | `docs/manual/` | Source of the PDF manual |
 
 ## Building
@@ -57,7 +66,14 @@ an Apple developer account (team in `project.yml`).
 ./scripts/release.sh               # → releases/Shotwerk-<version>.dmg
 ```
 
-Builds the manual and a release, signs it with *Developer ID*, packs the app, a link to Applications
+Then publish the DMG as a GitHub release (tag `v<version>`) and update the Homebrew cask in
+[gdennert/homebrew-tap](https://github.com/gdennert/homebrew-tap):
+
+```bash
+./scripts/update-cask.sh
+```
+
+`release.sh` builds the manual and a release, signs it with *Developer ID*, packs the app, a link to Applications
 and the manual into a DMG, has it notarized by Apple and copies it to `releases/`. The version comes
 from `MARKETING_VERSION` in `project.yml`. Notarization needs a keychain profile once
 (app-specific password from appleid.apple.com):

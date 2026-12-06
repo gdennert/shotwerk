@@ -186,7 +186,9 @@ body = f"""
 
   <h3>Installation</h3>
   <ol class="steps">
-    <li>Open <code>Shotwerk-{VERSION}.dmg</code> and drag <b>Shotwerk</b> onto the <b>Applications</b> folder.</li>
+    <li>Open <code>Shotwerk-{VERSION}.dmg</code> and drag <b>Shotwerk</b> onto the <b>Applications</b> folder.
+    With <a href="https://brew.sh">Homebrew</a> a single line does the same:
+    <code>brew install --cask gdennert/tap/shotwerk</code></li>
     <li>Start Shotwerk from the Applications folder. A short welcome message shows the shortcuts; Shotwerk then
     appears as an icon in the menu bar. It has no Dock icon unless an editor window is open.</li>
     <li>The first capture asks for <b>Screen Recording</b> permission. Click <i>Open System Settings</i>, turn on
@@ -459,7 +461,7 @@ ol.steps li {{ margin-bottom: 4pt; }}
 .two {{ display: flex; gap: 7mm; align-items: flex-start; break-inside: avoid; margin-top: 6pt; }}
 .two > figure {{ flex: 0 0 auto; margin: 0; }}
 .two > div, .two > p, .two > table {{ flex: 1; }}
-code {{ font-family: "SF Mono", Menlo, monospace; font-size: 8.8pt; background: #f2f2f7; padding: 1px 4px; border-radius: 3px; }}
+code {{ font-family: Menlo, monospace; font-size: 8.8pt; background: #f2f2f7; padding: 1px 4px; border-radius: 3px; font-variant-ligatures: none; font-feature-settings: "liga" 0, "calt" 0; }}
 kbd {{ font-family: -apple-system, Helvetica, sans-serif; font-size: 8.8pt; border: 1px solid #c7c7cc; border-bottom-width: 2px;
        border-radius: 4px; padding: 0 5px; background: #fafafa; white-space: nowrap; }}
 table {{ border-collapse: collapse; width: 100%; font-size: 9.4pt; margin: 4pt 0; }}
