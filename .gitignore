@@ -1,0 +1,12 @@
+# Build-Ausgabe
+build/
+DerivedData/
+
+# Von XcodeGen aus project.yml erzeugt (xcodegen generate)
+MacShot.xcodeproj/
+App/Info.plist
+
+# macOS / Xcode
+.DS_Store
+xcuserdata/
+*.xcuserstate

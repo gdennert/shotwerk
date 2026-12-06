@@ -1,0 +1,44 @@
+name: MacShot
+options:
+  bundleIdPrefix: com.dennert
+  deploymentTarget:
+    macOS: "15.0"
+  createIntermediateGroups: true
+
+settings:
+  base:
+    DEVELOPMENT_TEAM: C2389YN677
+    CODE_SIGN_STYLE: Automatic
+    SWIFT_VERSION: "5.0"
+    MARKETING_VERSION: "0.1.0"
+    CURRENT_PROJECT_VERSION: "1"
+    ENABLE_HARDENED_RUNTIME: YES
+
+targets:
+  MacShot:
+    type: application
+    platform: macOS
+    sources:
+      - App
+      - Resources
+    info:
+      path: App/Info.plist
+      properties:
+        CFBundleDisplayName: MacShot
+        CFBundleShortVersionString: $(MARKETING_VERSION)
+        CFBundleVersion: $(CURRENT_PROJECT_VERSION)
+        LSApplicationCategoryType: public.app-category.productivity
+        LSUIElement: true
+        NSHumanReadableCopyright: Screenshot-Werkzeug nach dem Vorbild von Greenshot
+        CFBundleURLTypes:
+          - CFBundleURLName: com.dennert.macshot
+            CFBundleURLSchemes: [macshot]
+        CFBundleDocumentTypes:
+          - CFBundleTypeName: Bild
+            CFBundleTypeRole: Editor
+            LSHandlerRank: Alternate
+            LSItemContentTypes: [public.image]
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.dennert.macshot
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
