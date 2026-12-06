@@ -10,3 +10,6 @@ App/Info.plist
 .DS_Store
 xcuserdata/
 *.xcuserstate
+
+# Erzeugtes HTML des Handbuchs (python3 docs/manual/build.py)
+docs/manual/manual.html

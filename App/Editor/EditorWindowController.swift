@@ -349,7 +349,7 @@ final class EditorWindowController: NSWindowController, NSWindowDelegate, Canvas
         fontPopup.widthAnchor.constraint(lessThanOrEqualToConstant: 170).isActive = true
         sizePopup = popup(fontSizes.map { "\(Int($0)) pt" }, #selector(fontSizeChanged(_:)))
         highlightPopup = popup(HighlightMode.allCases.map(\.title), #selector(highlightModeChanged(_:)))
-        magnifyPopup = popup(magnifications.map { $0 == 1.5 ? "1,5×" : "\(Int($0))×" }, #selector(magnificationPopupChanged(_:)))
+        magnifyPopup = popup(magnifications.map { $0 == 1.5 ? String(localized: "1,5×") : "\(Int($0))×" }, #selector(magnificationPopupChanged(_:)))
         obfuscatePopup = popup(ObfuscateMode.allCases.map(\.title), #selector(obfuscateModeChanged(_:)))
         strengthPopup = popup(strengths.map { "\(Int($0))" }, #selector(strengthChanged(_:)))
 
@@ -498,7 +498,7 @@ final class EditorWindowController: NSWindowController, NSWindowDelegate, Canvas
     private func refreshStatus() {
         let mag = Int((scrollView.magnification * 100).rounded())
         var parts = ["\(doc.base.width) × \(doc.base.height) px", String(localized: "Zoom \(mag) %")]
-        if !canvas.selection.isEmpty { parts.append("\(canvas.selection.count) ausgewählt") }
+        if !canvas.selection.isEmpty { parts.append(String(localized: "\(canvas.selection.count) ausgewählt")) }
         if let url = doc.fileURL { parts.append(url.path) }
         statusLabel.stringValue = parts.joined(separator: "   ·   ")
     }

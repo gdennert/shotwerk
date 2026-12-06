@@ -1,0 +1,31 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><style>
+body{margin:0;font-family:-apple-system,Helvetica,Arial;background:#f5f5f7;color:#1d1d1f;width:1280px;height:700px;overflow:hidden}
+.top{height:56px;background:#fff;border-bottom:1px solid #e5e5ea;display:flex;align-items:center;padding:0 24px;gap:28px}
+.logo{font-weight:800;font-size:20px;color:#0a84ff}.nav{color:#6e6e73;font-size:14px}.nav b{color:#1d1d1f}
+.user{margin-left:auto;display:flex;align-items:center;gap:10px;font-size:14px}.av{width:32px;height:32px;border-radius:50%;background:linear-gradient(135deg,#ff9f0a,#ff375f)}
+.wrap{padding:24px;display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.card{background:#fff;border-radius:14px;padding:18px 20px;box-shadow:0 1px 3px rgba(0,0,0,.06)}
+.k{font-size:13px;color:#6e6e73}.v{font-size:32px;font-weight:700;margin-top:6px}.up{color:#30d158;font-size:13px;font-weight:600}.dn{color:#ff453a;font-size:13px;font-weight:600}
+.wide{grid-column:span 2}.chart{height:230px;display:flex;align-items:flex-end;gap:14px;padding-top:16px}
+.bar{flex:1;border-radius:6px 6px 0 0;background:linear-gradient(#64d2ff,#0a84ff)}
+table{width:100%;border-collapse:collapse;font-size:14px;margin-top:8px}td{padding:9px 4px;border-top:1px solid #f0f0f2}
+.pill{font-size:12px;padding:3px 9px;border-radius:20px;background:#e8f8ee;color:#248a3d;font-weight:600}.pill.o{background:#fff4e5;color:#c35f00}
+.key{font-family:Menlo,monospace;background:#f2f2f7;padding:3px 8px;border-radius:6px;font-size:13px}
+</style></head><body>
+<div class="top"><div class="logo">◆ Northwind</div><div class="nav"><b>Dashboard</b></div><div class="nav">Orders</div><div class="nav">Customers</div><div class="nav">Reports</div>
+<div class="user">Alex Sample<div class="av"></div></div></div>
+<div class="wrap">
+<div class="card"><div class="k">Revenue (December)</div><div class="v">$48,210</div><div class="up">▲ 12.4 % vs. November</div></div>
+<div class="card"><div class="k">New customers</div><div class="v">326</div><div class="up">▲ 8.1 %</div></div>
+<div class="card"><div class="k">Open support tickets</div><div class="v">17</div><div class="dn">▼ 3 overdue</div></div>
+<div class="card wide"><div class="k">Orders per week</div><div class="chart">
+<div class="bar" style="height:40%"></div><div class="bar" style="height:55%"></div><div class="bar" style="height:48%"></div><div class="bar" style="height:70%"></div><div class="bar" style="height:62%"></div><div class="bar" style="height:85%"></div><div class="bar" style="height:78%"></div><div class="bar" style="height:96%"></div></div></div>
+<div class="card"><div class="k">API access</div><div style="margin-top:12px;font-size:13px;color:#6e6e73">Personal token</div>
+<div class="key" style="display:block;margin-top:6px">nw_live_8f3k29dk20aq71mz</div>
+<div style="margin-top:14px;font-size:13px;color:#6e6e73">Account e-mail</div><div style="margin-top:4px;font-size:14px">alex.sample@example.com</div></div>
+<div class="card wide"><div class="k">Latest orders</div><table>
+<tr><td>#10482</td><td>Blue Harbor Café</td><td>$1,240.00</td><td><span class="pill">Paid</span></td></tr>
+<tr><td>#10481</td><td>Maple &amp; Stone Studio</td><td>$860.50</td><td><span class="pill o">Pending</span></td></tr>
+<tr><td>#10480</td><td>Riverside Books</td><td>$2,315.20</td><td><span class="pill">Paid</span></td></tr></table></div>
+<div class="card"><div class="k">Server status</div><div class="v" style="font-size:24px">All systems normal</div><div class="up">99.98 % uptime</div></div>
+</div></body></html>
