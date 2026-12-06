@@ -116,7 +116,7 @@ final class Settings: ObservableObject {
             do {
                 if launchAtLogin { try SMAppService.mainApp.register() } else { try SMAppService.mainApp.unregister() }
             } catch {
-                NSLog("MacShot: Anmeldeobjekt konnte nicht geändert werden: \(error)")
+                NSLog("Shotwerk: Anmeldeobjekt konnte nicht geändert werden: \(error)")
             }
         }
     }

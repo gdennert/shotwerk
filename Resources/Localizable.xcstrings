@@ -1,22 +1,22 @@
 {
   "sourceLanguage": "de",
   "strings": {
-    "%@ ist von macOS belegt (meist Bildschirmhelligkeit) und kommt bei MacShot nicht an. Freigeben unter Systemeinstellungen › Tastatur › Tastaturkurzbefehle… › Anzeigen.": {
+    "%@ ist von macOS belegt (meist Bildschirmhelligkeit) und kommt bei Shotwerk nicht an. Freigeben unter Systemeinstellungen › Tastatur › Tastaturkurzbefehle… › Anzeigen.": {
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "%@ is reserved by macOS (usually display brightness) and never reaches MacShot. Free it under System Settings › Keyboard › Keyboard Shortcuts… › Display."
+            "value": "%@ is reserved by macOS (usually display brightness) and never reaches Shotwerk. Free it under System Settings › Keyboard › Keyboard Shortcuts… › Display."
           }
         }
       }
     },
-    "%@ sind von macOS belegt (meist Bildschirmhelligkeit) und kommen bei MacShot nicht an. Freigeben unter Systemeinstellungen › Tastatur › Tastaturkurzbefehle… › Anzeigen.": {
+    "%@ sind von macOS belegt (meist Bildschirmhelligkeit) und kommen bei Shotwerk nicht an. Freigeben unter Systemeinstellungen › Tastatur › Tastaturkurzbefehle… › Anzeigen.": {
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "%@ are reserved by macOS (usually display brightness) and never reach MacShot. Free them under System Settings › Keyboard › Keyboard Shortcuts… › Display."
+            "value": "%@ are reserved by macOS (usually display brightness) and never reach Shotwerk. Free them under System Settings › Keyboard › Keyboard Shortcuts… › Display."
           }
         }
       }
@@ -573,12 +573,12 @@
         }
       }
     },
-    "Die Sprache wechselt nach einem Neustart von MacShot.": {
+    "Die Sprache wechselt nach einem Neustart von Shotwerk.": {
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "The language changes after MacShot restarts."
+            "value": "The language changes after Shotwerk restarts."
           }
         }
       }
@@ -713,12 +713,12 @@
         }
       }
     },
-    "Erlaube MacShot unter Systemeinstellungen › Datenschutz & Sicherheit › Bildschirm- & Systemaudioaufnahme. Danach MacShot neu starten.": {
+    "Erlaube Shotwerk unter Systemeinstellungen › Datenschutz & Sicherheit › Bildschirm- & Systemaudioaufnahme. Danach Shotwerk neu starten.": {
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Allow MacShot under System Settings › Privacy & Security › Screen & System Audio Recording, then restart MacShot."
+            "value": "Allow Shotwerk under System Settings › Privacy & Security › Screen & System Audio Recording, then restart Shotwerk."
           }
         }
       }
@@ -1269,52 +1269,52 @@
         }
       }
     },
-    "MacShot Einstellungen": {
+    "Shotwerk Einstellungen": {
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "MacShot Settings"
+            "value": "Shotwerk Settings"
           }
         }
       }
     },
-    "MacShot ausblenden": {
+    "Shotwerk ausblenden": {
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Hide MacShot"
+            "value": "Hide Shotwerk"
           }
         }
       }
     },
-    "MacShot beenden": {
+    "Shotwerk beenden": {
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Quit MacShot"
+            "value": "Quit Shotwerk"
           }
         }
       }
     },
-    "MacShot braucht die Berechtigung zur Bildschirmaufnahme": {
+    "Shotwerk braucht die Berechtigung zur Bildschirmaufnahme": {
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "MacShot needs permission to record the screen"
+            "value": "Shotwerk needs permission to record the screen"
           }
         }
       }
     },
-    "MacShot läuft in der Menüleiste": {
+    "Shotwerk läuft in der Menüleiste": {
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "MacShot runs in the menu bar"
+            "value": "Shotwerk runs in the menu bar"
           }
         }
       }
@@ -2139,12 +2139,12 @@
         }
       }
     },
-    "Über MacShot": {
+    "Über Shotwerk": {
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "About MacShot"
+            "value": "About Shotwerk"
           }
         }
       }

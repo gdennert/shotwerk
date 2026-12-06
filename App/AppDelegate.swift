@@ -27,7 +27,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
 
     func application(_ application: NSApplication, open urls: [URL]) {
         for url in urls {
-            if url.scheme == "macshot" {
+            if url.scheme == "shotwerk" {
                 handleCommand(url)
             } else {
                 EditorWindowController.openFile(url)
@@ -35,7 +35,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
         }
     }
 
-    /// Steuerung per URL, z. B. aus Kurzbefehlen: macshot://bereich, fenster, vollbild, letzter, zwischenablage
+    /// Steuerung per URL, z. B. aus Kurzbefehlen: shotwerk://bereich, fenster, vollbild, letzter, zwischenablage
     private func handleCommand(_ url: URL) {
         let cc = CaptureController.shared
         switch (url.host ?? "").lowercased() {
@@ -82,10 +82,10 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
 
     private func setupStatusItem() {
         statusItem = NSStatusBar.system.statusItem(withLength: NSStatusItem.variableLength)
-        let img = NSImage(systemSymbolName: "camera.viewfinder", accessibilityDescription: "MacShot")
+        let img = NSImage(systemSymbolName: "camera.viewfinder", accessibilityDescription: "Shotwerk")
         img?.isTemplate = true
         statusItem.button?.image = img
-        statusItem.button?.toolTip = "MacShot"
+        statusItem.button?.toolTip = "Shotwerk"
         let menu = NSMenu()
         menu.delegate = self
         menu.autoenablesItems = false
@@ -134,9 +134,9 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
         menu.addItem(.separator())
         menu.addItem(quickSettingsItem())
         menu.addItem(item(String(localized: "Einstellungen …"), nil, symbol: "gearshape") { [weak self] in self?.openSettings() })
-        menu.addItem(item(String(localized: "Über MacShot"), nil, symbol: "info.circle") { [weak self] in self?.showAbout() })
+        menu.addItem(item(String(localized: "Über Shotwerk"), nil, symbol: "info.circle") { [weak self] in self?.showAbout() })
         menu.addItem(.separator())
-        menu.addItem(item(String(localized: "MacShot beenden"), nil, symbol: "power") { NSApp.terminate(nil) })
+        menu.addItem(item(String(localized: "Shotwerk beenden"), nil, symbol: "power") { NSApp.terminate(nil) })
     }
 
     /// Wie Greenshots „Schnelleinstellungen“.
@@ -176,7 +176,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
     @objc func openSettings() {
         if settingsWindow == nil {
             let w = NSWindow(contentViewController: NSHostingController(rootView: SettingsView()))
-            w.title = String(localized: "MacShot Einstellungen")
+            w.title = String(localized: "Shotwerk Einstellungen")
             w.styleMask = [.titled, .closable]
             w.isReleasedWhenClosed = false
             w.center()
@@ -189,7 +189,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
     @objc func showAbout() {
         NSApp.activate()
         NSApp.orderFrontStandardAboutPanel(options: [
-            .applicationName: "MacShot",
+            .applicationName: "Shotwerk",
             .credits: NSAttributedString(string: String(localized: "Screenshot-Werkzeug für macOS nach dem Vorbild von Greenshot."),
                                          attributes: [.font: NSFont.systemFont(ofSize: 11)]),
         ])
@@ -200,14 +200,14 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
         let s = Settings.shared
         NSApp.activate()
         let a = NSAlert()
-        a.messageText = String(localized: "MacShot läuft in der Menüleiste")
+        a.messageText = String(localized: "Shotwerk läuft in der Menüleiste")
         a.informativeText = """
         Bereich: \(s.hotKeyRegion?.displayString ?? "–")
         Fenster: \(s.hotKeyWindow?.displayString ?? "–")
         Vollbild: \(s.hotKeyFullscreen?.displayString ?? "–")
         Letzter Bereich: \(s.hotKeyLastRegion?.displayString ?? "–")
 
-        Die Kürzel lassen sich in den Einstellungen ändern. Für Aufnahmen braucht MacShot die Berechtigung „Bildschirm- & Systemaudioaufnahme“.
+        Die Kürzel lassen sich in den Einstellungen ändern. Für Aufnahmen braucht Shotwerk die Berechtigung „Bildschirm- & Systemaudioaufnahme“.
         """
         a.addButton(withTitle: "OK")
         a.addButton(withTitle: String(localized: "Einstellungen öffnen"))
@@ -238,16 +238,16 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
             m.addItem(i)
         }
 
-        let appMenu = submenu("MacShot")
-        add(appMenu, String(localized: "Über MacShot"), #selector(showAbout), target: self)
+        let appMenu = submenu("Shotwerk")
+        add(appMenu, String(localized: "Über Shotwerk"), #selector(showAbout), target: self)
         appMenu.addItem(.separator())
         add(appMenu, String(localized: "Einstellungen …"), #selector(openSettings), ",", target: self)
         appMenu.addItem(.separator())
-        add(appMenu, String(localized: "MacShot ausblenden"), #selector(NSApplication.hide(_:)), "h")
+        add(appMenu, String(localized: "Shotwerk ausblenden"), #selector(NSApplication.hide(_:)), "h")
         add(appMenu, String(localized: "Andere ausblenden"), #selector(NSApplication.hideOtherApplications(_:)), "h", [.command, .option])
         add(appMenu, String(localized: "Alle einblenden"), #selector(NSApplication.unhideAllApplications(_:)))
         appMenu.addItem(.separator())
-        add(appMenu, String(localized: "MacShot beenden"), #selector(NSApplication.terminate(_:)), "q")
+        add(appMenu, String(localized: "Shotwerk beenden"), #selector(NSApplication.terminate(_:)), "q")
 
         let file = submenu(String(localized: "Ablage"))
         add(file, String(localized: "Bereich aufnehmen"), #selector(captureRegionFromMenu(_:)), target: self)

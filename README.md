@@ -1,14 +1,14 @@
-# MacShot
+# Shotwerk
 
 The screenshot tool for the Mac, modeled on [Greenshot](https://getgreenshot.org): capture a region,
 a window or the whole screen, annotate it in a fast editor and send it wherever it needs to go.
 Native Swift app for macOS 15 or later on Apple silicon.
 
-⬇️ **[Download MacShot 1.0 (DMG)](releases/MacShot-1.0.dmg)** – signed and notarized by Apple.
+⬇️ **[Download Shotwerk 1.0 (DMG)](releases/Shotwerk-1.0.dmg)** – signed and notarized by Apple.
 
-📘 **[Download the user manual (PDF)](docs/MacShot-Manual.pdf)** – with screenshots and an explanation of every feature.
+📘 **[Download the user manual (PDF)](docs/Shotwerk-Manual.pdf)** – with screenshots and an explanation of every feature.
 
-![The MacShot image editor](docs/images/editor.png)
+![The Shotwerk image editor](docs/images/editor.png)
 
 ## Features
 
@@ -21,15 +21,15 @@ Native Swift app for macOS 15 or later on Apple silicon.
   highlighter, obfuscation (pixelate/blur) and crop – every object stays editable
 - Effects: drop shadow, torn edges, border, grayscale, invert, rotate, resize, auto crop
 - Automatic file names with placeholders (`${YYYY}`, `${title}`, `${NUM}` …), PNG/JPEG/TIFF/HEIC
-- Control via URLs (`open macshot://region`) for Shortcuts, Raycast, Stream Deck …
+- Control via URLs (`open shotwerk://region`) for Shortcuts, Raycast, Stream Deck …
 - English and German user interface, language selectable in the settings
 
 ## Installation
 
-1. Open `MacShot-1.0.dmg` and drag **MacShot** onto **Applications**.
-2. Start MacShot – it lives in the menu bar.
+1. Open `Shotwerk-1.0.dmg` and drag **Shotwerk** onto **Applications**.
+2. Start Shotwerk – it lives in the menu bar.
 3. The first capture asks for **Screen Recording** permission
-   (*System Settings › Privacy & Security › Screen & System Audio Recording*), then restart MacShot.
+   (*System Settings › Privacy & Security › Screen & System Audio Recording*), then restart Shotwerk.
 
 ## Project layout
 
@@ -54,7 +54,7 @@ an Apple developer account (team in `project.yml`).
 ## Building a release
 
 ```bash
-./scripts/release.sh               # → releases/MacShot-<version>.dmg
+./scripts/release.sh               # → releases/Shotwerk-<version>.dmg
 ```
 
 Builds the manual and a release, signs it with *Developer ID*, packs the app, a link to Applications
@@ -72,7 +72,7 @@ xcrun notarytool store-credentials kadrumo-notary --apple-id <Apple ID> --team-i
 python3 docs/manual/build.py
 ```
 
-Creates `docs/MacShot-Manual.pdf` from `docs/manual/build.py` and the screenshots in `docs/images`
+Creates `docs/Shotwerk-Manual.pdf` from `docs/manual/build.py` and the screenshots in `docs/images`
 (needs Google Chrome). The screenshots show a fictitious dashboard (`docs/manual/demo.html`).
 
 ## Localization
@@ -82,4 +82,4 @@ development language and fallback. After adding texts: build, then run
 `xcrun xcstringstool sync Resources/Localizable.xcstrings --stringsdata <*.stringsdata from the build>`
 and add the English translations.
 
-MacShot is an independent implementation inspired by Greenshot; it contains no Greenshot code.
+Shotwerk is an independent implementation inspired by Greenshot; it contains no Greenshot code.

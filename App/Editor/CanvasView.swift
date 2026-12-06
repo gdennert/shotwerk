@@ -12,7 +12,7 @@ protocol CanvasDelegate: AnyObject {
 enum ElementClipboard {
     static var elements: [Element] = []
     static var changeCount = -1
-    static let type = NSPasteboard.PasteboardType("com.dennert.macshot.elements")
+    static let type = NSPasteboard.PasteboardType("com.dennert.shotwerk.elements")
 }
 
 /// Zeichenfläche des Editors. Koordinaten in Punkten, Ursprung oben links.
@@ -521,7 +521,7 @@ final class CanvasView: NSView, NSTextViewDelegate, NSMenuItemValidation {
             rep.size = union.size
             if let png = rep.representation(using: .png, properties: [:]) { pb.setData(png, forType: .png) }
         }
-        pb.setString("MacShot", forType: ElementClipboard.type)
+        pb.setString("Shotwerk", forType: ElementClipboard.type)
         ElementClipboard.changeCount = pb.changeCount
     }
 

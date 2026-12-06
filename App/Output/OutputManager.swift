@@ -28,7 +28,7 @@ enum FileNamer {
         // „/“ im Muster legt Unterordner an; leere Teile entfernen
         let parts = s.split(separator: "/").map { $0.trimmingCharacters(in: .whitespaces) }.filter { !$0.isEmpty && $0 != ".." }
         let joined = parts.joined(separator: "/")
-        return joined.isEmpty ? "MacShot" : String(joined.prefix(240))
+        return joined.isEmpty ? "Shotwerk" : String(joined.prefix(240))
     }
 
     static func preview(pattern: String) -> String {
@@ -287,7 +287,7 @@ final class OutputManager {
         let op = NSPrintOperation(view: view, printInfo: info)
         op.showsPrintPanel = true
         op.showsProgressPanel = true
-        op.jobTitle = "MacShot"
+        op.jobTitle = "Shotwerk"
         NSApp.activate()
         if let window {
             op.runModal(for: window, delegate: nil, didRun: nil, contextInfo: nil)
@@ -298,7 +298,7 @@ final class OutputManager {
 
     /// Schreibt das Bild als PNG in einen temporären Ordner (für „Öffnen mit“ und „Teilen“).
     func temporaryFile(_ image: CGImage, scale: CGFloat, title: String, date: Date) -> URL? {
-        let dir = FileManager.default.temporaryDirectory.appendingPathComponent("MacShot", isDirectory: true)
+        let dir = FileManager.default.temporaryDirectory.appendingPathComponent("Shotwerk", isDirectory: true)
         try? FileManager.default.createDirectory(at: dir, withIntermediateDirectories: true)
         let name = (FileNamer.name(pattern: Settings.shared.filenamePattern, title: title, date: date, consumeCounter: false) as NSString).lastPathComponent
         let url = dir.appendingPathComponent(name).appendingPathExtension("png")

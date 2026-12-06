@@ -1,8 +1,8 @@
 #!/bin/zsh
-# Baut eine verteilbare MacShot-Version als DMG:
+# Baut eine verteilbare Shotwerk-Version als DMG:
 #   Release-Build → mit Developer ID signiert → DMG (App, Programme-Link, Handbuch) → notarisiert und „gestapelt“.
 #
-#   ./scripts/release.sh            # Version aus project.yml, z. B. 1.0.0 → MacShot-1.0.dmg
+#   ./scripts/release.sh            # Version aus project.yml, z. B. 1.0.0 → Shotwerk-1.0.dmg
 #
 # Notarisierung braucht einmalig ein Zugangsprofil im Schlüsselbund (App-spezifisches Passwort
 # von appleid.apple.com). Standard ist das Profil von Kadrumo:
@@ -15,7 +15,7 @@ TEAM=C2389YN677
 VERSION=$(sed -nE 's/^ *MARKETING_VERSION: *"?([^"]+)"?/\1/p' project.yml | head -1)
 SHORT=${VERSION%.0}                       # 1.0.0 → 1.0, 1.2.1 bleibt
 BUILD_NUMBER=$(date +%Y%m%d%H%M)
-NAME="MacShot-$SHORT"
+NAME="Shotwerk-$SHORT"
 
 OUT=build/release
 rm -rf "$OUT"
@@ -28,8 +28,8 @@ echo "▸ Handbuch bauen …"
 python3 docs/manual/build.py
 
 echo "▸ Archiv bauen ($VERSION, Build $BUILD_NUMBER) …"
-if ! xcodebuild -project MacShot.xcodeproj -scheme MacShot -configuration Release \
-  -archivePath "$OUT/MacShot.xcarchive" -allowProvisioningUpdates \
+if ! xcodebuild -project Shotwerk.xcodeproj -scheme Shotwerk -configuration Release \
+  -archivePath "$OUT/Shotwerk.xcarchive" -allowProvisioningUpdates \
   CURRENT_PROJECT_VERSION="$BUILD_NUMBER" archive > "$LOG" 2>&1; then
   grep -E "error:" "$LOG" | sort -u
   echo "Archiv fehlgeschlagen (Details: $LOG)"; exit 1
@@ -45,13 +45,13 @@ cat > "$OUT/ExportOptions.plist" <<EOF
   <key>signingStyle</key><string>automatic</string>
 </dict></plist>
 EOF
-if ! xcodebuild -exportArchive -archivePath "$OUT/MacShot.xcarchive" \
+if ! xcodebuild -exportArchive -archivePath "$OUT/Shotwerk.xcarchive" \
   -exportOptionsPlist "$OUT/ExportOptions.plist" -exportPath "$OUT/export" \
   -allowProvisioningUpdates >> "$LOG" 2>&1; then
   grep -E "error" "$LOG" | sort -u | tail -20
   echo "Export fehlgeschlagen (Details: $LOG)"; exit 1
 fi
-APP="$OUT/export/MacShot.app"
+APP="$OUT/export/Shotwerk.app"
 codesign --verify --deep --strict "$APP"
 
 echo "▸ DMG erstellen …"
@@ -59,9 +59,9 @@ STAGE="$OUT/dmg"
 mkdir -p "$STAGE"
 cp -R "$APP" "$STAGE/"
 ln -s /Applications "$STAGE/Applications"
-cp docs/MacShot-Manual.pdf "$STAGE/MacShot-Manual.pdf"
+cp docs/Shotwerk-Manual.pdf "$STAGE/Shotwerk-Manual.pdf"
 DMG="$OUT/$NAME.dmg"
-hdiutil create -volname "MacShot $SHORT" -srcfolder "$STAGE" -fs HFS+ \
+hdiutil create -volname "Shotwerk $SHORT" -srcfolder "$STAGE" -fs HFS+ \
   -format UDZO -imagekey zlib-level=9 -ov "$DMG" > /dev/null
 codesign --sign "Developer ID Application" --timestamp "$DMG"
 

@@ -1,4 +1,4 @@
-name: MacShot
+name: Shotwerk
 options:
   bundleIdPrefix: com.dennert
   deploymentTarget:
@@ -18,7 +18,7 @@ settings:
     LOCALIZATION_PREFERS_STRING_CATALOGS: YES
 
 targets:
-  MacShot:
+  Shotwerk:
     type: application
     platform: macOS
     sources:
@@ -27,7 +27,7 @@ targets:
     info:
       path: App/Info.plist
       properties:
-        CFBundleDisplayName: MacShot
+        CFBundleDisplayName: Shotwerk
         CFBundleDevelopmentRegion: en
         CFBundleShortVersionString: $(MARKETING_VERSION)
         CFBundleVersion: $(CURRENT_PROJECT_VERSION)
@@ -35,8 +35,8 @@ targets:
         LSUIElement: true
         NSHumanReadableCopyright: Screenshot tool modeled on Greenshot
         CFBundleURLTypes:
-          - CFBundleURLName: com.dennert.macshot
-            CFBundleURLSchemes: [macshot]
+          - CFBundleURLName: com.dennert.shotwerk
+            CFBundleURLSchemes: [shotwerk]
         CFBundleDocumentTypes:
           - CFBundleTypeName: Image
             CFBundleTypeRole: Editor
@@ -44,5 +44,5 @@ targets:
             LSItemContentTypes: [public.image]
     settings:
       base:
-        PRODUCT_BUNDLE_IDENTIFIER: com.dennert.macshot
+        PRODUCT_BUNDLE_IDENTIFIER: com.dennert.shotwerk
         ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon

@@ -141,8 +141,8 @@ final class CaptureController {
         CGRequestScreenCaptureAccess()
         NSApp.activate()
         let a = NSAlert()
-        a.messageText = String(localized: "MacShot braucht die Berechtigung zur Bildschirmaufnahme")
-        a.informativeText = String(localized: "Erlaube MacShot unter Systemeinstellungen › Datenschutz & Sicherheit › Bildschirm- & Systemaudioaufnahme. Danach MacShot neu starten.")
+        a.messageText = String(localized: "Shotwerk braucht die Berechtigung zur Bildschirmaufnahme")
+        a.informativeText = String(localized: "Erlaube Shotwerk unter Systemeinstellungen › Datenschutz & Sicherheit › Bildschirm- & Systemaudioaufnahme. Danach Shotwerk neu starten.")
         a.addButton(withTitle: String(localized: "Systemeinstellungen öffnen"))
         a.addButton(withTitle: String(localized: "Später"))
         if a.runModal() == .alertFirstButtonReturn,

@@ -509,7 +509,7 @@ final class EditorWindowController: NSWindowController, NSWindowDelegate, Canvas
             window.title = url.lastPathComponent
             window.representedURL = url
         } else {
-            window.title = "MacShot – \(doc.title)"
+            window.title = "Shotwerk – \(doc.title)"
             window.representedURL = nil
         }
         window.isDocumentEdited = doc.isDirty

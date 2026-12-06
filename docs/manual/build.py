@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
-"""Builds the MacShot user manual: HTML with screenshots and numbered callouts -> PDF (via Google Chrome).
+"""Builds the Shotwerk user manual: HTML with screenshots and numbered callouts -> PDF (via Google Chrome).
 
 Usage:   python3 docs/manual/build.py
-Output:  docs/MacShot-Manual.pdf
+Output:  docs/Shotwerk-Manual.pdf
 
 Screenshots live in docs/images (Retina, 2 px per point). Callout targets below are given
 in points of the respective screenshot (= pixel size / 2).
@@ -15,11 +15,11 @@ HERE = pathlib.Path(__file__).resolve().parent
 DOCS = HERE.parent
 IMAGES = DOCS / "images"
 OUT_HTML = HERE / "manual.html"
-OUT_PDF = DOCS / "MacShot-Manual.pdf"
+OUT_PDF = DOCS / "Shotwerk-Manual.pdf"
 CHROME = "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome"
 
 VERSION = "1.0"
-ACCENT = "#1F9D6B"      # MacShot green
+ACCENT = "#1F9D6B"      # Shotwerk green
 ARROW = "#E5383B"       # red callouts, like the editor's default colour
 
 
@@ -92,7 +92,7 @@ fig_menu = figure(
         (4, 12, 208, "l"),
         (5, 12, 240, "l"),
     ],
-    "Fig. 1 – The MacShot menu in the menu bar, with the Quick Settings submenu.",
+    "Fig. 1 – The Shotwerk menu in the menu bar, with the Quick Settings submenu.",
     width="78%",
 )
 
@@ -161,7 +161,7 @@ body = f"""
   <div class="cover-text">
     <img src="../images/icon.png" class="cover-icon" alt="">
     <p class="kicker">User Manual</p>
-    <h1>MacShot</h1>
+    <h1>Shotwerk</h1>
     <p class="lead">The screenshot tool for the Mac, modeled on Greenshot. Capture a region, a window or the
     whole screen, annotate it in a fast editor and send it wherever it needs to go.</p>
   </div>
@@ -171,8 +171,8 @@ body = f"""
 
 <section>
   <h2>1 Getting started</h2>
-  <p>MacShot lives in the <b>menu bar</b>. Press a keyboard shortcut, select what you want to capture, and
-  MacShot hands the image to the destination of your choice – the built-in editor, the clipboard, a file,
+  <p>Shotwerk lives in the <b>menu bar</b>. Press a keyboard shortcut, select what you want to capture, and
+  Shotwerk hands the image to the destination of your choice – the built-in editor, the clipboard, a file,
   the printer or another app.</p>
   <ul>
     <li><b>Region, window, full screen</b> and <b>last region</b> – each with its own global shortcut</li>
@@ -186,11 +186,11 @@ body = f"""
 
   <h3>Installation</h3>
   <ol class="steps">
-    <li>Open <code>MacShot-{VERSION}.dmg</code> and drag <b>MacShot</b> onto the <b>Applications</b> folder.</li>
-    <li>Start MacShot from the Applications folder. A short welcome message shows the shortcuts; MacShot then
+    <li>Open <code>Shotwerk-{VERSION}.dmg</code> and drag <b>Shotwerk</b> onto the <b>Applications</b> folder.</li>
+    <li>Start Shotwerk from the Applications folder. A short welcome message shows the shortcuts; Shotwerk then
     appears as an icon in the menu bar. It has no Dock icon unless an editor window is open.</li>
     <li>The first capture asks for <b>Screen Recording</b> permission. Click <i>Open System Settings</i>, turn on
-    MacShot under <i>Privacy &amp; Security › Screen &amp; System Audio Recording</i> and restart MacShot.</li>
+    Shotwerk under <i>Privacy &amp; Security › Screen &amp; System Audio Recording</i> and restart Shotwerk.</li>
     <li>Optional: turn on <i>Launch at login</i> in the settings (chapter 5).</li>
   </ol>
 
@@ -213,7 +213,7 @@ body = f"""
       (2, "Capture Screen", "with several displays: capture one particular screen or all screens."),
       (3, "Open images", "load an image from the clipboard or from a file into the editor."),
       (4, "Quick Settings", "choose the destinations and switch mouse pointer, window shadow, magnifier and camera sound on or off."),
-      (5, "Settings, About, Quit", "open the settings window (chapter 5) or quit MacShot."),
+      (5, "Settings, About, Quit", "open the settings window (chapter 5) or quit Shotwerk."),
   ])}
 </section>
 
@@ -300,7 +300,7 @@ body = f"""
   <ul>
     <li><b>Move precisely:</b> arrow keys move the selection by 1 pixel, with ⇧ by 10 pixels.</li>
     <li><b>Change style later:</b> select objects and change colour, width or font in the property bar.
-    MacShot remembers the last style per tool.</li>
+    Shotwerk remembers the last style per tool.</li>
     <li><b>Edit menu:</b> cut, copy, paste, duplicate (⌘D), delete (⌫) and select all (⌘A). Copied objects can be
     pasted into another editor window.</li>
     <li><b>Object menu:</b> bring forward/backward (⌘] / ⌘[), bring to front/send to back (⇧⌘] / ⇧⌘[).</li>
@@ -328,7 +328,7 @@ body = f"""
   <h3>Saving and closing</h3>
   <p>⌘S saves to the output folder using the file name pattern (or to the file the image was opened from);
   ⇧⌘S asks for name and format. ⇧⌘C copies the finished image to the clipboard. When you close an unsaved
-  image, MacShot asks whether to save it – this question can be turned off.</p>
+  image, Shotwerk asks whether to save it – this question can be turned off.</p>
 </section>
 
 <section>
@@ -340,7 +340,7 @@ body = f"""
       {legend([
           (1, "Shortcuts", "click a field and press the new combination. Function keys (F13 …) work without a modifier; Esc cancels. If another app or macOS already uses a key, a warning appears below."),
           (2, "Remove", "ⓧ clears the shortcut."),
-          (3, "Launch at login", "starts MacShot silently in the menu bar."),
+          (3, "Launch at login", "starts Shotwerk silently in the menu bar."),
           (4, "Language", "System language, Deutsch or English. Takes effect after <i>Restart Now</i>."),
           (5, "Reset tool colors", "restores the default style of all tools."),
       ], cols=1)}
@@ -381,7 +381,7 @@ body = f"""
     <tr><td><code>${{NUM}}</code></td><td>A running six-digit counter</td></tr>
   </table>
   <p class="hint">Example: <code>${{YYYY}}/${{MM}}/${{DD}} ${{hh}}_${{mm}}_${{ss}}-${{title}}</code> stores each day's screenshots in
-  their own folder. If a file already exists, MacShot appends “(2)”, “(3)” …</p>
+  their own folder. If a file already exists, Shotwerk appends “(2)”, “(3)” …</p>
 
   <div class="two">
     {fig_settings_dest}
@@ -394,13 +394,13 @@ body = f"""
   <h2>6 Tips and troubleshooting</h2>
   <table class="faq">
     <tr><td>The capture shows only the desktop background</td>
-        <td>MacShot lacks the Screen Recording permission. Turn it on under <i>System Settings › Privacy &amp;
-        Security › Screen &amp; System Audio Recording</i> and restart MacShot.</td></tr>
+        <td>Shotwerk lacks the Screen Recording permission. Turn it on under <i>System Settings › Privacy &amp;
+        Security › Screen &amp; System Audio Recording</i> and restart Shotwerk.</td></tr>
     <tr><td>A shortcut does not react</td>
         <td>Another app uses the same combination – the settings then show a warning. Choose a different shortcut.</td></tr>
     <tr><td>F14 or F15 cannot be recorded</td>
         <td>macOS uses them for screen brightness. Turn these shortcuts off under <i>System Settings › Keyboard ›
-        Keyboard Shortcuts… › Display</i> (the button in MacShot's settings opens the page).</td></tr>
+        Keyboard Shortcuts… › Display</i> (the button in Shotwerk's settings opens the page).</td></tr>
     <tr><td>A PC keyboard's “Print Screen” key</td>
         <td>On most PC keyboards it sends F13 – simply record it as a shortcut.</td></tr>
     <tr><td>The wrong language is shown</td>
@@ -408,22 +408,22 @@ body = f"""
   </table>
 
   <h3>Automation</h3>
-  <p>MacShot can be controlled with URLs, e.g. from Shortcuts, Alfred, Raycast, Stream Deck or the Terminal
-  (<code>open macshot://region</code>):</p>
+  <p>Shotwerk can be controlled with URLs, e.g. from Shortcuts, Alfred, Raycast, Stream Deck or the Terminal
+  (<code>open shotwerk://region</code>):</p>
   <table class="faq slim">
-    <tr><td><code>macshot://region</code></td><td>Capture Region</td></tr>
-    <tr><td><code>macshot://window</code></td><td>Capture Window</td></tr>
-    <tr><td><code>macshot://fullscreen</code> · <code>macshot://all</code></td><td>Full screen · all screens</td></tr>
-    <tr><td><code>macshot://last</code></td><td>Capture Last Region</td></tr>
-    <tr><td><code>macshot://clipboard</code></td><td>Open the clipboard image in the editor</td></tr>
-    <tr><td><code>macshot://settings</code></td><td>Open the settings</td></tr>
+    <tr><td><code>shotwerk://region</code></td><td>Capture Region</td></tr>
+    <tr><td><code>shotwerk://window</code></td><td>Capture Window</td></tr>
+    <tr><td><code>shotwerk://fullscreen</code> · <code>shotwerk://all</code></td><td>Full screen · all screens</td></tr>
+    <tr><td><code>shotwerk://last</code></td><td>Capture Last Region</td></tr>
+    <tr><td><code>shotwerk://clipboard</code></td><td>Open the clipboard image in the editor</td></tr>
+    <tr><td><code>shotwerk://settings</code></td><td>Open the settings</td></tr>
   </table>
-  <p class="hint">You can also drop image files onto MacShot or choose <i>Open With › MacShot</i> in the Finder.</p>
+  <p class="hint">You can also drop image files onto Shotwerk or choose <i>Open With › Shotwerk</i> in the Finder.</p>
 
-  <h3>About MacShot</h3>
-  <p>MacShot is an independent, native macOS app written in Swift. It is inspired by the open-source Windows tool
+  <h3>About Shotwerk</h3>
+  <p>Shotwerk is an independent, native macOS app written in Swift. It is inspired by the open-source Windows tool
   <i>Greenshot</i> and follows its workflow, but contains no Greenshot code. Settings are stored in the macOS
-  preferences of <code>com.dennert.macshot</code>.</p>
+  preferences of <code>com.dennert.shotwerk</code>.</p>
 </section>
 """
 
@@ -474,7 +474,7 @@ table.tools td:nth-child(2) {{ width: 13%; white-space: nowrap; }}
 """
 
 OUT_HTML.write_text(f"""<!DOCTYPE html>
-<html lang="en"><head><meta charset="utf-8"><title>MacShot – User Manual</title>
+<html lang="en"><head><meta charset="utf-8"><title>Shotwerk – User Manual</title>
 <style>{css}</style></head><body>{body}</body></html>
 """, encoding="utf-8")
 

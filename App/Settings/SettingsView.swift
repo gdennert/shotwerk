@@ -34,8 +34,8 @@ private struct GeneralTab: View {
                 if !reserved.isEmpty {
                     let keys = reserved.joined(separator: ", ")
                     let note = reserved.count == 1
-                          ? String(localized: "\(keys) ist von macOS belegt (meist Bildschirmhelligkeit) und kommt bei MacShot nicht an. Freigeben unter Systemeinstellungen › Tastatur › Tastaturkurzbefehle… › Anzeigen.")
-                          : String(localized: "\(keys) sind von macOS belegt (meist Bildschirmhelligkeit) und kommen bei MacShot nicht an. Freigeben unter Systemeinstellungen › Tastatur › Tastaturkurzbefehle… › Anzeigen.")
+                          ? String(localized: "\(keys) ist von macOS belegt (meist Bildschirmhelligkeit) und kommt bei Shotwerk nicht an. Freigeben unter Systemeinstellungen › Tastatur › Tastaturkurzbefehle… › Anzeigen.")
+                          : String(localized: "\(keys) sind von macOS belegt (meist Bildschirmhelligkeit) und kommen bei Shotwerk nicht an. Freigeben unter Systemeinstellungen › Tastatur › Tastaturkurzbefehle… › Anzeigen.")
                     Label(note, systemImage: "info.circle")
                         .font(.caption)
                         .foregroundStyle(.orange)
@@ -163,7 +163,7 @@ private struct DestinationsTab: View {
     }
 }
 
-/// Sprache nur für MacShot – entspricht Systemeinstellungen › Sprache & Region › Programme.
+/// Sprache nur für Shotwerk – entspricht Systemeinstellungen › Sprache & Region › Programme.
 private struct LanguagePicker: View {
     /// Leer = Systemsprache
     @State private var selection = LanguagePicker.stored
@@ -190,7 +190,7 @@ private struct LanguagePicker: View {
         }
         if selection != active {
             HStack {
-                Text("Die Sprache wechselt nach einem Neustart von MacShot.")
+                Text("Die Sprache wechselt nach einem Neustart von Shotwerk.")
                     .font(.caption).foregroundStyle(.secondary)
                 Spacer()
                 Button("Jetzt neu starten") { relaunch() }
@@ -203,7 +203,7 @@ private struct LanguagePicker: View {
         let path = Bundle.main.bundlePath
         let task = Process()
         task.executableURL = URL(fileURLWithPath: "/bin/sh")
-        // Wartet (höchstens 20 s), bis diese Instanz beendet ist, und startet MacShot dann neu.
+        // Wartet (höchstens 20 s), bis diese Instanz beendet ist, und startet Shotwerk dann neu.
         task.arguments = ["-c", "for i in $(seq 100); do kill -0 \(ProcessInfo.processInfo.processIdentifier) 2>/dev/null || break; sleep 0.2; done; open \"$0\"", path]
         try? task.run()
         NSApp.terminate(nil)

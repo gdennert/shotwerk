@@ -3,7 +3,7 @@ build/
 DerivedData/
 
 # Von XcodeGen aus project.yml erzeugt (xcodegen generate)
-MacShot.xcodeproj/
+Shotwerk.xcodeproj/
 App/Info.plist
 
 # macOS / Xcode
