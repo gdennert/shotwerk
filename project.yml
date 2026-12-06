@@ -4,6 +4,7 @@ options:
   deploymentTarget:
     macOS: "15.0"
   createIntermediateGroups: true
+  developmentLanguage: en
 
 settings:
   base:
@@ -13,6 +14,8 @@ settings:
     MARKETING_VERSION: "0.1.0"
     CURRENT_PROJECT_VERSION: "1"
     ENABLE_HARDENED_RUNTIME: YES
+    SWIFT_EMIT_LOC_STRINGS: YES
+    LOCALIZATION_PREFERS_STRING_CATALOGS: YES
 
 targets:
   MacShot:
@@ -25,16 +28,17 @@ targets:
       path: App/Info.plist
       properties:
         CFBundleDisplayName: MacShot
+        CFBundleDevelopmentRegion: en
         CFBundleShortVersionString: $(MARKETING_VERSION)
         CFBundleVersion: $(CURRENT_PROJECT_VERSION)
         LSApplicationCategoryType: public.app-category.productivity
         LSUIElement: true
-        NSHumanReadableCopyright: Screenshot-Werkzeug nach dem Vorbild von Greenshot
+        NSHumanReadableCopyright: Screenshot tool modeled on Greenshot
         CFBundleURLTypes:
           - CFBundleURLName: com.dennert.macshot
             CFBundleURLSchemes: [macshot]
         CFBundleDocumentTypes:
-          - CFBundleTypeName: Bild
+          - CFBundleTypeName: Image
             CFBundleTypeRole: Editor
             LSHandlerRank: Alternate
             LSItemContentTypes: [public.image]

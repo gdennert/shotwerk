@@ -71,10 +71,10 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
         let s = Settings.shared
         let m = HotKeyManager.shared
         var failed: [String] = []
-        if !m.set(s.hotKeyRegion, id: 1, handler: { CaptureController.shared.captureRegion() }) { failed.append("Bereich") }
-        if !m.set(s.hotKeyWindow, id: 2, handler: { CaptureController.shared.captureWindow() }) { failed.append("Fenster") }
-        if !m.set(s.hotKeyFullscreen, id: 3, handler: { CaptureController.shared.captureFullscreen() }) { failed.append("Vollbild") }
-        if !m.set(s.hotKeyLastRegion, id: 4, handler: { CaptureController.shared.captureLastRegion() }) { failed.append("Letzter Bereich") }
+        if !m.set(s.hotKeyRegion, id: 1, handler: { CaptureController.shared.captureRegion() }) { failed.append(String(localized: "Bereich")) }
+        if !m.set(s.hotKeyWindow, id: 2, handler: { CaptureController.shared.captureWindow() }) { failed.append(String(localized: "Fenster")) }
+        if !m.set(s.hotKeyFullscreen, id: 3, handler: { CaptureController.shared.captureFullscreen() }) { failed.append(String(localized: "Vollbild")) }
+        if !m.set(s.hotKeyLastRegion, id: 4, handler: { CaptureController.shared.captureLastRegion() }) { failed.append(String(localized: "Letzter Bereich")) }
         if s.hotKeyConflicts != failed { s.hotKeyConflicts = failed }
     }
 
@@ -109,34 +109,34 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
         let s = Settings.shared
         let cc = CaptureController.shared
 
-        menu.addItem(item("Bereich aufnehmen", s.hotKeyRegion, symbol: "rectangle.dashed") { cc.captureRegion(fromMenu: true) })
-        menu.addItem(item("Letzten Bereich aufnehmen", s.hotKeyLastRegion, symbol: "arrow.counterclockwise",
+        menu.addItem(item(String(localized: "Bereich aufnehmen"), s.hotKeyRegion, symbol: "rectangle.dashed") { cc.captureRegion(fromMenu: true) })
+        menu.addItem(item(String(localized: "Letzten Bereich aufnehmen"), s.hotKeyLastRegion, symbol: "arrow.counterclockwise",
                           enabled: cc.lastRegion != nil) { cc.captureLastRegion(fromMenu: true) })
-        menu.addItem(item("Fenster aufnehmen", s.hotKeyWindow, symbol: "macwindow") { cc.captureWindow(fromMenu: true) })
-        menu.addItem(item("Vollbild aufnehmen", s.hotKeyFullscreen, symbol: "display") { cc.captureFullscreen(fromMenu: true) })
+        menu.addItem(item(String(localized: "Fenster aufnehmen"), s.hotKeyWindow, symbol: "macwindow") { cc.captureWindow(fromMenu: true) })
+        menu.addItem(item(String(localized: "Vollbild aufnehmen"), s.hotKeyFullscreen, symbol: "display") { cc.captureFullscreen(fromMenu: true) })
         if NSScreen.screens.count > 1 {
             let sub = NSMenu()
-            sub.addItem(ClosureMenuItem("Alle Bildschirme") { cc.captureFullscreen(.all, fromMenu: true) })
+            sub.addItem(ClosureMenuItem(String(localized: "Alle Bildschirme")) { cc.captureFullscreen(.all, fromMenu: true) })
             sub.addItem(.separator())
             for screen in NSScreen.screens {
                 guard let id = (screen.deviceDescription[NSDeviceDescriptionKey("NSScreenNumber")] as? NSNumber)?.uint32Value else { continue }
                 sub.addItem(ClosureMenuItem(screen.localizedName) { cc.captureFullscreen(.display(id), fromMenu: true) })
             }
-            let multi = NSMenuItem(title: "Bildschirm aufnehmen", action: nil, keyEquivalent: "")
+            let multi = NSMenuItem(title: String(localized: "Bildschirm aufnehmen"), action: nil, keyEquivalent: "")
             multi.image = NSImage(systemSymbolName: "display.2", accessibilityDescription: nil)
             multi.submenu = sub
             menu.addItem(multi)
         }
         menu.addItem(.separator())
-        menu.addItem(item("Bild aus Zwischenablage öffnen", nil, symbol: "doc.on.clipboard",
+        menu.addItem(item(String(localized: "Bild aus Zwischenablage öffnen"), nil, symbol: "doc.on.clipboard",
                           enabled: NSImage.canInit(with: .general)) { EditorWindowController.openFromClipboard() })
-        menu.addItem(item("Bild aus Datei öffnen …", nil, symbol: "folder") { EditorWindowController.openFile() })
+        menu.addItem(item(String(localized: "Bild aus Datei öffnen …"), nil, symbol: "folder") { EditorWindowController.openFile() })
         menu.addItem(.separator())
         menu.addItem(quickSettingsItem())
-        menu.addItem(item("Einstellungen …", nil, symbol: "gearshape") { [weak self] in self?.openSettings() })
-        menu.addItem(item("Über MacShot", nil, symbol: "info.circle") { [weak self] in self?.showAbout() })
+        menu.addItem(item(String(localized: "Einstellungen …"), nil, symbol: "gearshape") { [weak self] in self?.openSettings() })
+        menu.addItem(item(String(localized: "Über MacShot"), nil, symbol: "info.circle") { [weak self] in self?.showAbout() })
         menu.addItem(.separator())
-        menu.addItem(item("MacShot beenden", nil, symbol: "power") { NSApp.terminate(nil) })
+        menu.addItem(item(String(localized: "MacShot beenden"), nil, symbol: "power") { NSApp.terminate(nil) })
     }
 
     /// Wie Greenshots „Schnelleinstellungen“.
@@ -144,7 +144,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
         let s = Settings.shared
         let sub = NSMenu()
         sub.autoenablesItems = false
-        let header = NSMenuItem(title: "Ziel", action: nil, keyEquivalent: "")
+        let header = NSMenuItem(title: String(localized: "Ziel"), action: nil, keyEquivalent: "")
         header.isEnabled = false
         sub.addItem(header)
         for d in Destination.allCases {
@@ -161,11 +161,11 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
             i.state = s[keyPath: kp] ? .on : .off
             sub.addItem(i)
         }
-        toggle("Mauszeiger mit aufnehmen", \.captureMousePointer)
-        toggle("Fensterschatten mit aufnehmen", \.windowShadow)
-        toggle("Lupe anzeigen", \.showMagnifier)
-        toggle("Kamerageräusch abspielen", \.playSound)
-        let item = NSMenuItem(title: "Schnelleinstellungen", action: nil, keyEquivalent: "")
+        toggle(String(localized: "Mauszeiger mit aufnehmen"), \.captureMousePointer)
+        toggle(String(localized: "Fensterschatten mit aufnehmen"), \.windowShadow)
+        toggle(String(localized: "Lupe anzeigen"), \.showMagnifier)
+        toggle(String(localized: "Kamerageräusch abspielen"), \.playSound)
+        let item = NSMenuItem(title: String(localized: "Schnelleinstellungen"), action: nil, keyEquivalent: "")
         item.image = NSImage(systemSymbolName: "slider.horizontal.3", accessibilityDescription: nil)
         item.submenu = sub
         return item
@@ -176,7 +176,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
     @objc func openSettings() {
         if settingsWindow == nil {
             let w = NSWindow(contentViewController: NSHostingController(rootView: SettingsView()))
-            w.title = "MacShot Einstellungen"
+            w.title = String(localized: "MacShot Einstellungen")
             w.styleMask = [.titled, .closable]
             w.isReleasedWhenClosed = false
             w.center()
@@ -190,7 +190,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
         NSApp.activate()
         NSApp.orderFrontStandardAboutPanel(options: [
             .applicationName: "MacShot",
-            .credits: NSAttributedString(string: "Screenshot-Werkzeug für macOS nach dem Vorbild von Greenshot.",
+            .credits: NSAttributedString(string: String(localized: "Screenshot-Werkzeug für macOS nach dem Vorbild von Greenshot."),
                                          attributes: [.font: NSFont.systemFont(ofSize: 11)]),
         ])
     }
@@ -200,7 +200,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
         let s = Settings.shared
         NSApp.activate()
         let a = NSAlert()
-        a.messageText = "MacShot läuft in der Menüleiste"
+        a.messageText = String(localized: "MacShot läuft in der Menüleiste")
         a.informativeText = """
         Bereich: \(s.hotKeyRegion?.displayString ?? "–")
         Fenster: \(s.hotKeyWindow?.displayString ?? "–")
@@ -210,7 +210,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
         Die Kürzel lassen sich in den Einstellungen ändern. Für Aufnahmen braucht MacShot die Berechtigung „Bildschirm- & Systemaudioaufnahme“.
         """
         a.addButton(withTitle: "OK")
-        a.addButton(withTitle: "Einstellungen öffnen")
+        a.addButton(withTitle: String(localized: "Einstellungen öffnen"))
         if a.runModal() == .alertSecondButtonReturn { openSettings() }
     }
 
@@ -239,63 +239,63 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
         }
 
         let appMenu = submenu("MacShot")
-        add(appMenu, "Über MacShot", #selector(showAbout), target: self)
+        add(appMenu, String(localized: "Über MacShot"), #selector(showAbout), target: self)
         appMenu.addItem(.separator())
-        add(appMenu, "Einstellungen …", #selector(openSettings), ",", target: self)
+        add(appMenu, String(localized: "Einstellungen …"), #selector(openSettings), ",", target: self)
         appMenu.addItem(.separator())
-        add(appMenu, "MacShot ausblenden", #selector(NSApplication.hide(_:)), "h")
-        add(appMenu, "Andere ausblenden", #selector(NSApplication.hideOtherApplications(_:)), "h", [.command, .option])
-        add(appMenu, "Alle einblenden", #selector(NSApplication.unhideAllApplications(_:)))
+        add(appMenu, String(localized: "MacShot ausblenden"), #selector(NSApplication.hide(_:)), "h")
+        add(appMenu, String(localized: "Andere ausblenden"), #selector(NSApplication.hideOtherApplications(_:)), "h", [.command, .option])
+        add(appMenu, String(localized: "Alle einblenden"), #selector(NSApplication.unhideAllApplications(_:)))
         appMenu.addItem(.separator())
-        add(appMenu, "MacShot beenden", #selector(NSApplication.terminate(_:)), "q")
+        add(appMenu, String(localized: "MacShot beenden"), #selector(NSApplication.terminate(_:)), "q")
 
-        let file = submenu("Ablage")
-        add(file, "Bereich aufnehmen", #selector(captureRegionFromMenu(_:)), target: self)
-        add(file, "Bild öffnen …", #selector(openImageFile(_:)), "o", target: self)
-        add(file, "Bild aus Zwischenablage öffnen", #selector(openClipboardImage(_:)), target: self)
+        let file = submenu(String(localized: "Ablage"))
+        add(file, String(localized: "Bereich aufnehmen"), #selector(captureRegionFromMenu(_:)), target: self)
+        add(file, String(localized: "Bild öffnen …"), #selector(openImageFile(_:)), "o", target: self)
+        add(file, String(localized: "Bild aus Zwischenablage öffnen"), #selector(openClipboardImage(_:)), target: self)
         file.addItem(.separator())
-        add(file, "Speichern", #selector(EditorWindowController.saveImage(_:)), "s")
-        add(file, "Speichern unter …", #selector(EditorWindowController.saveImageAs(_:)), "s", [.command, .shift])
-        add(file, "Bild in Zwischenablage kopieren", #selector(EditorWindowController.copyImage(_:)), "c", [.command, .shift])
-        add(file, "Drucken …", #selector(EditorWindowController.printImage(_:)), "p")
+        add(file, String(localized: "Speichern"), #selector(EditorWindowController.saveImage(_:)), "s")
+        add(file, String(localized: "Speichern unter …"), #selector(EditorWindowController.saveImageAs(_:)), "s", [.command, .shift])
+        add(file, String(localized: "Bild in Zwischenablage kopieren"), #selector(EditorWindowController.copyImage(_:)), "c", [.command, .shift])
+        add(file, String(localized: "Drucken …"), #selector(EditorWindowController.printImage(_:)), "p")
         file.addItem(.separator())
-        add(file, "Schließen", #selector(NSWindow.performClose(_:)), "w")
+        add(file, String(localized: "Schließen"), #selector(NSWindow.performClose(_:)), "w")
 
-        let edit = submenu("Bearbeiten")
-        add(edit, "Rückgängig", #selector(EditorWindowController.editorUndo(_:)), "z")
-        add(edit, "Wiederholen", #selector(EditorWindowController.editorRedo(_:)), "z", [.command, .shift])
+        let edit = submenu(String(localized: "Bearbeiten"))
+        add(edit, String(localized: "Rückgängig"), #selector(EditorWindowController.editorUndo(_:)), "z")
+        add(edit, String(localized: "Wiederholen"), #selector(EditorWindowController.editorRedo(_:)), "z", [.command, .shift])
         edit.addItem(.separator())
-        add(edit, "Ausschneiden", #selector(NSText.cut(_:)), "x")
-        add(edit, "Kopieren", #selector(NSText.copy(_:)), "c")
-        add(edit, "Einfügen", #selector(NSText.paste(_:)), "v")
-        add(edit, "Duplizieren", #selector(CanvasView.duplicate(_:)), "d")
-        add(edit, "Löschen", #selector(NSText.delete(_:)))
-        add(edit, "Alles auswählen", #selector(NSText.selectAll(_:)), "a")
+        add(edit, String(localized: "Ausschneiden"), #selector(NSText.cut(_:)), "x")
+        add(edit, String(localized: "Kopieren"), #selector(NSText.copy(_:)), "c")
+        add(edit, String(localized: "Einfügen"), #selector(NSText.paste(_:)), "v")
+        add(edit, String(localized: "Duplizieren"), #selector(CanvasView.duplicate(_:)), "d")
+        add(edit, String(localized: "Löschen"), #selector(NSText.delete(_:)))
+        add(edit, String(localized: "Alles auswählen"), #selector(NSText.selectAll(_:)), "a")
         edit.addItem(.separator())
-        add(edit, "Bild einfügen …", #selector(EditorWindowController.insertImageFromFile(_:)), "i", [.command, .shift])
+        add(edit, String(localized: "Bild einfügen …"), #selector(EditorWindowController.insertImageFromFile(_:)), "i", [.command, .shift])
 
-        let object = submenu("Objekt")
-        add(object, "Nach vorne", #selector(EditorWindowController.bringForward(_:)), "]")
-        add(object, "Nach hinten", #selector(EditorWindowController.sendBackward(_:)), "[")
-        add(object, "Ganz nach vorne", #selector(EditorWindowController.bringToFront(_:)), "]", [.command, .shift])
-        add(object, "Ganz nach hinten", #selector(EditorWindowController.sendToBack(_:)), "[", [.command, .shift])
+        let object = submenu(String(localized: "Objekt"))
+        add(object, String(localized: "Nach vorne"), #selector(EditorWindowController.bringForward(_:)), "]")
+        add(object, String(localized: "Nach hinten"), #selector(EditorWindowController.sendBackward(_:)), "[")
+        add(object, String(localized: "Ganz nach vorne"), #selector(EditorWindowController.bringToFront(_:)), "]", [.command, .shift])
+        add(object, String(localized: "Ganz nach hinten"), #selector(EditorWindowController.sendToBack(_:)), "[", [.command, .shift])
 
         let effects = EditorWindowController.effectsMenu()
-        let effectsItem = NSMenuItem(title: "Effekte", action: nil, keyEquivalent: "")
+        let effectsItem = NSMenuItem(title: String(localized: "Effekte"), action: nil, keyEquivalent: "")
         effectsItem.submenu = effects
         main.addItem(effectsItem)
 
-        let view = submenu("Darstellung")
-        add(view, "Vergrößern", #selector(EditorWindowController.zoomIn(_:)), "+")
-        add(view, "Verkleinern", #selector(EditorWindowController.zoomOut(_:)), "-")
-        add(view, "Originalgröße", #selector(EditorWindowController.zoomActual(_:)), "0")
-        add(view, "In Fenster einpassen", #selector(EditorWindowController.zoomFit(_:)), "9")
+        let view = submenu(String(localized: "Darstellung"))
+        add(view, String(localized: "Vergrößern"), #selector(EditorWindowController.zoomIn(_:)), "+")
+        add(view, String(localized: "Verkleinern"), #selector(EditorWindowController.zoomOut(_:)), "-")
+        add(view, String(localized: "Originalgröße"), #selector(EditorWindowController.zoomActual(_:)), "0")
+        add(view, String(localized: "In Fenster einpassen"), #selector(EditorWindowController.zoomFit(_:)), "9")
 
-        let window = submenu("Fenster")
-        add(window, "Im Dock ablegen", #selector(NSWindow.performMiniaturize(_:)), "m")
-        add(window, "Zoomen", #selector(NSWindow.performZoom(_:)))
+        let window = submenu(String(localized: "Fenster"))
+        add(window, String(localized: "Im Dock ablegen"), #selector(NSWindow.performMiniaturize(_:)), "m")
+        add(window, String(localized: "Zoomen"), #selector(NSWindow.performZoom(_:)))
         window.addItem(.separator())
-        add(window, "Alle nach vorne bringen", #selector(NSApplication.arrangeInFront(_:)))
+        add(window, String(localized: "Alle nach vorne bringen"), #selector(NSApplication.arrangeInFront(_:)))
         NSApp.windowsMenu = window
 
         NSApp.mainMenu = main

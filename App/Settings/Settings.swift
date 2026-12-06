@@ -11,12 +11,12 @@ enum Destination: String, CaseIterable, Identifiable, Codable {
 
     var title: String {
         switch self {
-        case .picker: return "Ziel auswählen (Menü)"
-        case .editor: return "Im Bildeditor öffnen"
-        case .clipboard: return "In Zwischenablage kopieren"
-        case .file: return "Direkt speichern"
-        case .fileAs: return "Speichern unter…"
-        case .printer: return "Drucken…"
+        case .picker: return String(localized: "Ziel auswählen (Menü)")
+        case .editor: return String(localized: "Im Bildeditor öffnen")
+        case .clipboard: return String(localized: "In Zwischenablage kopieren")
+        case .file: return String(localized: "Direkt speichern")
+        case .fileAs: return String(localized: "Speichern unter…")
+        case .printer: return String(localized: "Drucken…")
         }
     }
 
@@ -72,8 +72,8 @@ enum FullscreenMode: String, CaseIterable, Identifiable {
     var id: String { rawValue }
     var title: String {
         switch self {
-        case .mouseScreen: return "Bildschirm mit Mauszeiger"
-        case .allScreens: return "Alle Bildschirme"
+        case .mouseScreen: return String(localized: "Bildschirm mit Mauszeiger")
+        case .allScreens: return String(localized: "Alle Bildschirme")
         }
     }
 }

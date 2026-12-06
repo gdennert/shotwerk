@@ -18,7 +18,8 @@ struct HotKey: Codable, Equatable {
         if carbonModifiers & UInt32(optionKey) != 0 { s += "⌥" }
         if carbonModifiers & UInt32(shiftKey) != 0 { s += "⇧" }
         if carbonModifiers & UInt32(cmdKey) != 0 { s += "⌘" }
-        return s + keyLabel
+        // Die Leertaste wurde evtl. mit einer anderen Sprache gespeichert.
+        return s + (keyCode == UInt32(kVK_Space) ? Self.label(forKeyCode: UInt16(kVK_Space)) : keyLabel)
     }
 
     var modifierFlags: NSEvent.ModifierFlags {
@@ -76,7 +77,7 @@ struct HotKey: Codable, Equatable {
     static func label(forKeyCode keyCode: UInt16) -> String {
         if let f = functionKeys[Int(keyCode)] { return "F\(f)" }
         switch Int(keyCode) {
-        case kVK_Space: return "Leertaste"
+        case kVK_Space: return String(localized: "Leertaste")
         case kVK_Return: return "↩"
         case kVK_Tab: return "⇥"
         case kVK_Delete: return "⌫"

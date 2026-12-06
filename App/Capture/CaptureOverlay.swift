@@ -341,8 +341,8 @@ private final class OverlayView: NSView {
 
     private func drawHint() {
         let text = overlay.mode == .region
-            ? "Bereich aufziehen · Klick nimmt Fenster · Leertaste: Fenstermodus · Pfeiltasten + ⏎ · Esc"
-            : "Fenster anklicken · Leertaste: Bereichsmodus · Esc"
+            ? String(localized: "Bereich aufziehen · Klick nimmt Fenster · Leertaste: Fenstermodus · Pfeiltasten + ⏎ · Esc")
+            : String(localized: "Fenster anklicken · Leertaste: Bereichsmodus · Esc")
         let attrs: [NSAttributedString.Key: Any] = [
             .font: NSFont.systemFont(ofSize: 12, weight: .medium),
             .foregroundColor: NSColor.white,

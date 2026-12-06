@@ -89,7 +89,7 @@ final class CaptureController {
             do {
                 try await body(prev)
             } catch {
-                Alerts.error("Aufnahme fehlgeschlagen", error.localizedDescription)
+                Alerts.error(String(localized: "Aufnahme fehlgeschlagen"), error.localizedDescription)
             }
             self.busy = false
         }
@@ -141,10 +141,10 @@ final class CaptureController {
         CGRequestScreenCaptureAccess()
         NSApp.activate()
         let a = NSAlert()
-        a.messageText = "MacShot braucht die Berechtigung zur Bildschirmaufnahme"
-        a.informativeText = "Erlaube MacShot unter Systemeinstellungen › Datenschutz & Sicherheit › Bildschirm- & Systemaudioaufnahme. Danach MacShot neu starten."
-        a.addButton(withTitle: "Systemeinstellungen öffnen")
-        a.addButton(withTitle: "Später")
+        a.messageText = String(localized: "MacShot braucht die Berechtigung zur Bildschirmaufnahme")
+        a.informativeText = String(localized: "Erlaube MacShot unter Systemeinstellungen › Datenschutz & Sicherheit › Bildschirm- & Systemaudioaufnahme. Danach MacShot neu starten.")
+        a.addButton(withTitle: String(localized: "Systemeinstellungen öffnen"))
+        a.addButton(withTitle: String(localized: "Später"))
         if a.runModal() == .alertFirstButtonReturn,
            let url = URL(string: "x-apple.systempreferences:com.apple.preference.security?Privacy_ScreenCapture") {
             NSWorkspace.shared.open(url)

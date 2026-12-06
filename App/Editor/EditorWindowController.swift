@@ -48,9 +48,9 @@ final class EditorWindowController: NSWindowController, NSWindowDelegate, Canvas
     private var redoButton: NSButton!
 
     // Eigenschaftsleiste
-    private let lineLabel = NSTextField(labelWithString: "Linie")
-    private let fillLabel = NSTextField(labelWithString: "Füllung")
-    private let widthLabel = NSTextField(labelWithString: "Stärke")
+    private let lineLabel = NSTextField(labelWithString: String(localized: "Linie"))
+    private let fillLabel = NSTextField(labelWithString: String(localized: "Füllung"))
+    private let widthLabel = NSTextField(labelWithString: String(localized: "Stärke"))
     private let lineWell = NSColorWell(style: .minimal)
     private let fillWell = NSColorWell(style: .minimal)
     private let fillCheck = NSButton(checkboxWithTitle: "", target: nil, action: nil)
@@ -64,7 +64,7 @@ final class EditorWindowController: NSWindowController, NSWindowDelegate, Canvas
     private var magnifyPopup: NSPopUpButton!
     private var obfuscatePopup: NSPopUpButton!
     private var strengthPopup: NSPopUpButton!
-    private let shadowCheck = NSButton(checkboxWithTitle: "Schatten", target: nil, action: nil)
+    private let shadowCheck = NSButton(checkboxWithTitle: String(localized: "Schatten"), target: nil, action: nil)
     private let hintLabel = NSTextField(labelWithString: "")
 
     private var lineGroup: NSStackView!
@@ -102,11 +102,11 @@ final class EditorWindowController: NSWindowController, NSWindowDelegate, Canvas
     static func openFromClipboard() {
         guard let img = NSImage(pasteboard: .general),
               let cg = img.cgImage(forProposedRect: nil, context: nil, hints: nil) else {
-            Alerts.error("Kein Bild in der Zwischenablage", "Kopiere zuerst ein Bild, z. B. mit ⌘C in einem anderen Programm.")
+            Alerts.error(String(localized: "Kein Bild in der Zwischenablage"), String(localized: "Kopiere zuerst ein Bild, z. B. mit ⌘C in einem anderen Programm."))
             return
         }
         let raw = CGFloat(cg.width) / max(img.size.width, 1)
-        open(CapturedImage(image: cg, scale: max(1, (raw * 2).rounded() / 2), title: "Zwischenablage"))
+        open(CapturedImage(image: cg, scale: max(1, (raw * 2).rounded() / 2), title: String(localized: "Zwischenablage")))
     }
 
     static func openFile() {
@@ -121,7 +121,7 @@ final class EditorWindowController: NSWindowController, NSWindowDelegate, Canvas
     static func openFile(_ url: URL) {
         guard let src = CGImageSourceCreateWithURL(url as CFURL, nil),
               let cg = CGImageSourceCreateImageAtIndex(src, 0, nil) else {
-            Alerts.error("Bild konnte nicht geöffnet werden", url.path)
+            Alerts.error(String(localized: "Bild konnte nicht geöffnet werden"), url.path)
             return
         }
         let props = CGImageSourceCopyPropertiesAtIndex(src, 0, nil) as? [CFString: Any]
@@ -178,41 +178,41 @@ final class EditorWindowController: NSWindowController, NSWindowDelegate, Canvas
         }
         tools.addArrangedSubview(separator(vertical: false))
         let insert = ToolButton(frame: .zero)
-        insert.image = NSImage(systemSymbolName: "photo.badge.plus", accessibilityDescription: "Bild einfügen")
+        insert.image = NSImage(systemSymbolName: "photo.badge.plus", accessibilityDescription: String(localized: "Bild einfügen"))
         insert.symbolConfiguration = NSImage.SymbolConfiguration(pointSize: 15, weight: .regular)
-        insert.toolTip = "Bild aus Datei einfügen"
+        insert.toolTip = String(localized: "Bild aus Datei einfügen")
         insert.target = self
         insert.action = #selector(insertImageFromFile(_:))
         tools.addArrangedSubview(insert)
         let trash = ToolButton(frame: .zero)
-        trash.image = NSImage(systemSymbolName: "trash", accessibilityDescription: "Löschen")
+        trash.image = NSImage(systemSymbolName: "trash", accessibilityDescription: String(localized: "Löschen"))
         trash.symbolConfiguration = NSImage.SymbolConfiguration(pointSize: 15, weight: .regular)
-        trash.toolTip = "Ausgewählte Objekte löschen (⌫)"
+        trash.toolTip = String(localized: "Ausgewählte Objekte löschen (⌫)")
         trash.target = self
         trash.action = #selector(deleteSelected(_:))
         tools.addArrangedSubview(trash)
 
         // Aktionsleiste oben
-        undoButton = actionButton("arrow.uturn.backward", "Rückgängig (⌘Z)", #selector(editorUndo(_:)))
-        redoButton = actionButton("arrow.uturn.forward", "Wiederholen (⇧⌘Z)", #selector(editorRedo(_:)))
-        let openWith = actionButton("arrow.up.forward.app", "Öffnen mit …", #selector(showOpenWithMenu(_:)))
-        let share = actionButton("square.and.arrow.up", "Teilen …", #selector(share(_:)))
-        let effects = actionButton("wand.and.stars", "Effekte", #selector(showEffectsMenu(_:)))
+        undoButton = actionButton("arrow.uturn.backward", String(localized: "Rückgängig (⌘Z)"), #selector(editorUndo(_:)))
+        redoButton = actionButton("arrow.uturn.forward", String(localized: "Wiederholen (⇧⌘Z)"), #selector(editorRedo(_:)))
+        let openWith = actionButton("arrow.up.forward.app", String(localized: "Öffnen mit …"), #selector(showOpenWithMenu(_:)))
+        let share = actionButton("square.and.arrow.up", String(localized: "Teilen …"), #selector(share(_:)))
+        let effects = actionButton("wand.and.stars", String(localized: "Effekte"), #selector(showEffectsMenu(_:)))
         let actions = NSStackView(views: [
-            actionButton("square.and.arrow.down", "Speichern (⌘S)", #selector(saveImage(_:))),
-            actionButton("square.and.arrow.down.on.square", "Speichern unter … (⇧⌘S)", #selector(saveImageAs(_:))),
-            actionButton("doc.on.clipboard", "Bild in Zwischenablage kopieren (⇧⌘C)", #selector(copyImage(_:))),
-            actionButton("printer", "Drucken … (⌘P)", #selector(printImage(_:))),
+            actionButton("square.and.arrow.down", String(localized: "Speichern (⌘S)"), #selector(saveImage(_:))),
+            actionButton("square.and.arrow.down.on.square", String(localized: "Speichern unter … (⇧⌘S)"), #selector(saveImageAs(_:))),
+            actionButton("doc.on.clipboard", String(localized: "Bild in Zwischenablage kopieren (⇧⌘C)"), #selector(copyImage(_:))),
+            actionButton("printer", String(localized: "Drucken … (⌘P)"), #selector(printImage(_:))),
             openWith, share,
             separator(vertical: true),
             undoButton, redoButton,
             separator(vertical: true),
             effects,
             separator(vertical: true),
-            actionButton("minus.magnifyingglass", "Verkleinern (⌘-)", #selector(zoomOut(_:))),
-            actionButton("1.magnifyingglass", "Originalgröße (⌘0)", #selector(zoomActual(_:))),
-            actionButton("plus.magnifyingglass", "Vergrößern (⌘+)", #selector(zoomIn(_:))),
-            actionButton("arrow.up.left.and.arrow.down.right", "Einpassen (⌘9)", #selector(zoomFit(_:))),
+            actionButton("minus.magnifyingglass", String(localized: "Verkleinern (⌘-)"), #selector(zoomOut(_:))),
+            actionButton("1.magnifyingglass", String(localized: "Originalgröße (⌘0)"), #selector(zoomActual(_:))),
+            actionButton("plus.magnifyingglass", String(localized: "Vergrößern (⌘+)"), #selector(zoomIn(_:))),
+            actionButton("arrow.up.left.and.arrow.down.right", String(localized: "Einpassen (⌘9)"), #selector(zoomFit(_:))),
         ])
         actions.spacing = 4
 
@@ -341,7 +341,7 @@ final class EditorWindowController: NSWindowController, NSWindowDelegate, Canvas
         fillWell.action = #selector(fillColorChanged(_:))
         fillCheck.target = self
         fillCheck.action = #selector(fillToggled(_:))
-        fillCheck.toolTip = "Füllung an/aus"
+        fillCheck.toolTip = String(localized: "Füllung an/aus")
 
         widthPopup = popup(lineWidths.map { "\(Int($0)) px" }, #selector(widthChanged(_:)))
         arrowPopup = popup(ArrowHeads.allCases.map(\.title), #selector(arrowChanged(_:)))
@@ -353,7 +353,7 @@ final class EditorWindowController: NSWindowController, NSWindowDelegate, Canvas
         obfuscatePopup = popup(ObfuscateMode.allCases.map(\.title), #selector(obfuscateModeChanged(_:)))
         strengthPopup = popup(strengths.map { "\(Int($0))" }, #selector(strengthChanged(_:)))
 
-        for (b, symbol, tip) in [(boldButton, "bold", "Fett"), (italicButton, "italic", "Kursiv")] {
+        for (b, symbol, tip) in [(boldButton, "bold", String(localized: "Fett")), (italicButton, "italic", String(localized: "Kursiv"))] {
             b.image = NSImage(systemSymbolName: symbol, accessibilityDescription: tip)
             b.setButtonType(.pushOnPushOff)
             b.bezelStyle = .toolbar
@@ -367,22 +367,22 @@ final class EditorWindowController: NSWindowController, NSWindowDelegate, Canvas
         shadowCheck.controlSize = .small
         shadowCheck.font = .systemFont(ofSize: NSFont.smallSystemFontSize)
 
-        let cropApply = NSButton(title: "Zuschneiden", target: self, action: #selector(applyCrop(_:)))
+        let cropApply = NSButton(title: String(localized: "Zuschneiden"), target: self, action: #selector(applyCrop(_:)))
         cropApply.controlSize = .small
         cropApply.keyEquivalent = ""
-        let cropCancel = NSButton(title: "Abbrechen", target: self, action: #selector(cancelCrop(_:)))
+        let cropCancel = NSButton(title: String(localized: "Abbrechen"), target: self, action: #selector(cancelCrop(_:)))
         cropCancel.controlSize = .small
 
         lineGroup = group(lineLabel, lineWell)
         fillGroup = group(fillLabel, fillCheck, fillWell)
         widthGroup = group(widthLabel, widthPopup)
-        arrowGroup = group(NSTextField(labelWithString: "Pfeilspitzen"), arrowPopup)
-        fontGroup = group(NSTextField(labelWithString: "Schrift"), fontPopup, boldButton, italicButton)
-        sizeGroup = group(NSTextField(labelWithString: "Größe"), sizePopup)
-        highlightGroup = group(NSTextField(labelWithString: "Art"), highlightPopup)
-        magnifyGroup = group(NSTextField(labelWithString: "Faktor"), magnifyPopup)
-        obfuscateGroup = group(NSTextField(labelWithString: "Art"), obfuscatePopup)
-        strengthGroup = group(NSTextField(labelWithString: "Stärke"), strengthPopup)
+        arrowGroup = group(NSTextField(labelWithString: String(localized: "Pfeilspitzen")), arrowPopup)
+        fontGroup = group(NSTextField(labelWithString: String(localized: "Schrift")), fontPopup, boldButton, italicButton)
+        sizeGroup = group(NSTextField(labelWithString: String(localized: "Größe")), sizePopup)
+        highlightGroup = group(NSTextField(labelWithString: String(localized: "Art")), highlightPopup)
+        magnifyGroup = group(NSTextField(labelWithString: String(localized: "Faktor")), magnifyPopup)
+        obfuscateGroup = group(NSTextField(labelWithString: String(localized: "Art")), obfuscatePopup)
+        strengthGroup = group(NSTextField(labelWithString: String(localized: "Stärke")), strengthPopup)
         cropGroup = group(cropApply, cropCancel)
 
         hintLabel.font = .systemFont(ofSize: NSFont.smallSystemFontSize)
@@ -454,9 +454,9 @@ final class EditorWindowController: NSWindowController, NSWindowDelegate, Canvas
         strengthPopup.selectItem(at: nearest(strengths, s.strength))
         shadowCheck.state = s.shadow ? .on : .off
 
-        lineLabel.stringValue = "Linie"
-        fillLabel.stringValue = "Füllung"
-        widthLabel.stringValue = "Stärke"
+        lineLabel.stringValue = String(localized: "Linie")
+        fillLabel.stringValue = String(localized: "Füllung")
+        widthLabel.stringValue = String(localized: "Stärke")
         var show: [NSView] = []
         switch kind {
         case .rectangle, .ellipse:
@@ -466,21 +466,21 @@ final class EditorWindowController: NSWindowController, NSWindowDelegate, Canvas
         case .arrow:
             show = [lineGroup, widthGroup, arrowGroup, shadowCheck]
         case .text:
-            lineLabel.stringValue = "Text"
-            fillLabel.stringValue = "Hintergrund"
-            widthLabel.stringValue = "Rahmen"
+            lineLabel.stringValue = String(localized: "Text")
+            fillLabel.stringValue = String(localized: "Hintergrund")
+            widthLabel.stringValue = String(localized: "Rahmen")
             show = [lineGroup, fillGroup, widthGroup, fontGroup, sizeGroup, shadowCheck]
         case .speechBubble:
-            lineLabel.stringValue = "Rahmen & Text"
-            widthLabel.stringValue = "Rahmen"
+            lineLabel.stringValue = String(localized: "Rahmen & Text")
+            widthLabel.stringValue = String(localized: "Rahmen")
             show = [lineGroup, fillGroup, widthGroup, fontGroup, sizeGroup, shadowCheck]
         case .counter:
-            lineLabel.stringValue = "Ziffer"
-            fillLabel.stringValue = "Kreis"
+            lineLabel.stringValue = String(localized: "Ziffer")
+            fillLabel.stringValue = String(localized: "Kreis")
             show = [lineGroup, fillGroup, sizeGroup, shadowCheck]
         case .highlight:
             show = [highlightGroup]
-            if s.highlightMode == .text { fillLabel.stringValue = "Farbe"; show.append(fillGroup) }
+            if s.highlightMode == .text { fillLabel.stringValue = String(localized: "Farbe"); show.append(fillGroup) }
             if s.highlightMode == .magnify { show.append(magnifyGroup) }
         case .obfuscate:
             show = [obfuscateGroup, strengthGroup]
@@ -497,7 +497,7 @@ final class EditorWindowController: NSWindowController, NSWindowDelegate, Canvas
 
     private func refreshStatus() {
         let mag = Int((scrollView.magnification * 100).rounded())
-        var parts = ["\(doc.base.width) × \(doc.base.height) px", "Zoom \(mag) %"]
+        var parts = ["\(doc.base.width) × \(doc.base.height) px", String(localized: "Zoom \(mag) %")]
         if !canvas.selection.isEmpty { parts.append("\(canvas.selection.count) ausgewählt") }
         if let url = doc.fileURL { parts.append(url.path) }
         statusLabel.stringValue = parts.joined(separator: "   ·   ")
@@ -635,7 +635,7 @@ final class EditorWindowController: NSWindowController, NSWindowDelegate, Canvas
                 OutputManager.shared.didSave(url)
                 didSave(url)
             } catch {
-                Alerts.error("Speichern fehlgeschlagen", error.localizedDescription)
+                Alerts.error(String(localized: "Speichern fehlgeschlagen"), error.localizedDescription)
             }
             return
         }
@@ -657,13 +657,13 @@ final class EditorWindowController: NSWindowController, NSWindowDelegate, Canvas
         doc.fileURL = url
         doc.isDirty = false
         updateTitle()
-        flash("Gespeichert: \(url.path)")
+        flash(String(localized: "Gespeichert: \(url.path)"))
     }
 
     @objc func copyImage(_ sender: Any?) {
         guard let img = flattened else { return }
         OutputManager.shared.copyToClipboard(img, scale: doc.scale)
-        flash("Bild in die Zwischenablage kopiert")
+        flash(String(localized: "Bild in die Zwischenablage kopiert"))
     }
 
     @objc func printImage(_ sender: Any?) {
@@ -747,17 +747,17 @@ final class EditorWindowController: NSWindowController, NSWindowDelegate, Canvas
     // MARK: Effekte
 
     static func effectsMenu() -> NSMenu {
-        let m = NSMenu(title: "Effekte")
-        m.addItem(withTitle: "Schlagschatten", action: #selector(effectDropShadow(_:)), keyEquivalent: "")
-        m.addItem(withTitle: "Abgerissene Kanten", action: #selector(effectTornEdges(_:)), keyEquivalent: "")
-        m.addItem(withTitle: "Rahmen", action: #selector(effectBorder(_:)), keyEquivalent: "")
-        m.addItem(withTitle: "Graustufen", action: #selector(effectGrayscale(_:)), keyEquivalent: "")
-        m.addItem(withTitle: "Farben umkehren", action: #selector(effectInvert(_:)), keyEquivalent: "")
+        let m = NSMenu(title: String(localized: "Effekte"))
+        m.addItem(withTitle: String(localized: "Schlagschatten"), action: #selector(effectDropShadow(_:)), keyEquivalent: "")
+        m.addItem(withTitle: String(localized: "Abgerissene Kanten"), action: #selector(effectTornEdges(_:)), keyEquivalent: "")
+        m.addItem(withTitle: String(localized: "Rahmen"), action: #selector(effectBorder(_:)), keyEquivalent: "")
+        m.addItem(withTitle: String(localized: "Graustufen"), action: #selector(effectGrayscale(_:)), keyEquivalent: "")
+        m.addItem(withTitle: String(localized: "Farben umkehren"), action: #selector(effectInvert(_:)), keyEquivalent: "")
         m.addItem(.separator())
-        m.addItem(withTitle: "Nach links drehen", action: #selector(effectRotateLeft(_:)), keyEquivalent: "l")
-        m.addItem(withTitle: "Nach rechts drehen", action: #selector(effectRotateRight(_:)), keyEquivalent: "r")
-        m.addItem(withTitle: "Größe ändern …", action: #selector(effectResize(_:)), keyEquivalent: "")
-        m.addItem(withTitle: "Automatisch zuschneiden", action: #selector(effectAutoCrop(_:)), keyEquivalent: "")
+        m.addItem(withTitle: String(localized: "Nach links drehen"), action: #selector(effectRotateLeft(_:)), keyEquivalent: "l")
+        m.addItem(withTitle: String(localized: "Nach rechts drehen"), action: #selector(effectRotateRight(_:)), keyEquivalent: "r")
+        m.addItem(withTitle: String(localized: "Größe ändern …"), action: #selector(effectResize(_:)), keyEquivalent: "")
+        m.addItem(withTitle: String(localized: "Automatisch zuschneiden"), action: #selector(effectAutoCrop(_:)), keyEquivalent: "")
         return m
     }
 
@@ -775,34 +775,34 @@ final class EditorWindowController: NSWindowController, NSWindowDelegate, Canvas
         flash(name)
     }
 
-    @objc func effectDropShadow(_ sender: Any?) { effect("Schlagschatten") { Effects.dropShadow($0, scale: $1) } }
-    @objc func effectTornEdges(_ sender: Any?) { effect("Abgerissene Kanten") { Effects.tornEdges($0, scale: $1) } }
+    @objc func effectDropShadow(_ sender: Any?) { effect(String(localized: "Schlagschatten")) { Effects.dropShadow($0, scale: $1) } }
+    @objc func effectTornEdges(_ sender: Any?) { effect(String(localized: "Abgerissene Kanten")) { Effects.tornEdges($0, scale: $1) } }
     @objc func effectBorder(_ sender: Any?) {
         let color = Settings.shared.style(for: .rectangle).lineColor.cgColor
-        effect("Rahmen") { Effects.border($0, scale: $1, color: color) }
+        effect(String(localized: "Rahmen")) { Effects.border($0, scale: $1, color: color) }
     }
-    @objc func effectGrayscale(_ sender: Any?) { effect("Graustufen") { img, _ in Effects.grayscale(img) } }
-    @objc func effectInvert(_ sender: Any?) { effect("Farben umgekehrt") { img, _ in Effects.invert(img) } }
-    @objc func effectRotateLeft(_ sender: Any?) { effect("Nach links gedreht") { img, _ in Effects.rotate(img, clockwise: false) } }
-    @objc func effectRotateRight(_ sender: Any?) { effect("Nach rechts gedreht") { img, _ in Effects.rotate(img, clockwise: true) } }
-    @objc func effectAutoCrop(_ sender: Any?) { effect("Automatisch zugeschnitten") { img, _ in Effects.autoCrop(img) } }
+    @objc func effectGrayscale(_ sender: Any?) { effect(String(localized: "Graustufen")) { img, _ in Effects.grayscale(img) } }
+    @objc func effectInvert(_ sender: Any?) { effect(String(localized: "Farben umgekehrt")) { img, _ in Effects.invert(img) } }
+    @objc func effectRotateLeft(_ sender: Any?) { effect(String(localized: "Nach links gedreht")) { img, _ in Effects.rotate(img, clockwise: false) } }
+    @objc func effectRotateRight(_ sender: Any?) { effect(String(localized: "Nach rechts gedreht")) { img, _ in Effects.rotate(img, clockwise: true) } }
+    @objc func effectAutoCrop(_ sender: Any?) { effect(String(localized: "Automatisch zugeschnitten")) { img, _ in Effects.autoCrop(img) } }
 
     @objc func effectResize(_ sender: Any?) {
         let a = NSAlert()
-        a.messageText = "Größe ändern"
-        a.informativeText = "Aktuell \(doc.base.width) × \(doc.base.height) px. Neue Größe in Prozent:"
+        a.messageText = String(localized: "Größe ändern")
+        a.informativeText = String(localized: "Aktuell \(doc.base.width) × \(doc.base.height) px. Neue Größe in Prozent:")
         let field = NSTextField(string: "50")
         field.frame = NSRect(x: 0, y: 0, width: 80, height: 24)
         a.accessoryView = field
-        a.addButton(withTitle: "Ändern")
-        a.addButton(withTitle: "Abbrechen")
+        a.addButton(withTitle: String(localized: "Ändern"))
+        a.addButton(withTitle: String(localized: "Abbrechen"))
         a.window.initialFirstResponder = field
         guard a.runModal() == .alertFirstButtonReturn else { return }
         let value = Double(field.stringValue.replacingOccurrences(of: ",", with: ".").replacingOccurrences(of: "%", with: "")
             .trimmingCharacters(in: .whitespaces)) ?? 0
         guard value > 0, value <= 1000 else { NSSound.beep(); return }
         let f = CGFloat(value / 100)
-        effect("Größe geändert") { img, _ in Effects.resize(img, factor: f) }
+        effect(String(localized: "Größe geändert")) { img, _ in Effects.resize(img, factor: f) }
     }
 
     // MARK: Zoom
@@ -845,11 +845,11 @@ final class EditorWindowController: NSWindowController, NSWindowDelegate, Canvas
         canvas.commitTextEditing()
         guard Settings.shared.askToSaveOnClose, doc.isDirty else { return true }
         let a = NSAlert()
-        a.messageText = "Möchtest du den Screenshot speichern?"
-        a.informativeText = "Das Bild wurde noch nicht gespeichert. Diese Rückfrage lässt sich in den Einstellungen abschalten."
-        a.addButton(withTitle: "Speichern")
-        a.addButton(withTitle: "Abbrechen")
-        a.addButton(withTitle: "Nicht speichern")
+        a.messageText = String(localized: "Möchtest du den Screenshot speichern?")
+        a.informativeText = String(localized: "Das Bild wurde noch nicht gespeichert. Diese Rückfrage lässt sich in den Einstellungen abschalten.")
+        a.addButton(withTitle: String(localized: "Speichern"))
+        a.addButton(withTitle: String(localized: "Abbrechen"))
+        a.addButton(withTitle: String(localized: "Nicht speichern"))
         switch a.runModal() {
         case .alertFirstButtonReturn:
             saveImage(nil)

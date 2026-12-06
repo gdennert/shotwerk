@@ -32,8 +32,11 @@ private struct GeneralTab: View {
                 }
                 let reserved = HotKey.systemReservedFunctionKeys()
                 if !reserved.isEmpty {
-                    Label("\(reserved.joined(separator: ", ")) \(reserved.count == 1 ? "ist" : "sind") von macOS belegt (meist Bildschirmhelligkeit) und \(reserved.count == 1 ? "kommt" : "kommen") bei MacShot nicht an. Freigeben unter Systemeinstellungen › Tastatur › Tastaturkurzbefehle… › Anzeigen.",
-                          systemImage: "info.circle")
+                    let keys = reserved.joined(separator: ", ")
+                    let note = reserved.count == 1
+                          ? String(localized: "\(keys) ist von macOS belegt (meist Bildschirmhelligkeit) und kommt bei MacShot nicht an. Freigeben unter Systemeinstellungen › Tastatur › Tastaturkurzbefehle… › Anzeigen.")
+                          : String(localized: "\(keys) sind von macOS belegt (meist Bildschirmhelligkeit) und kommen bei MacShot nicht an. Freigeben unter Systemeinstellungen › Tastatur › Tastaturkurzbefehle… › Anzeigen.")
+                    Label(note, systemImage: "info.circle")
                         .font(.caption)
                         .foregroundStyle(.orange)
                     Button("Tastaturkurzbefehle öffnen") {
@@ -48,6 +51,7 @@ private struct GeneralTab: View {
             }
             Section("System") {
                 Toggle("Bei der Anmeldung starten", isOn: $s.launchAtLogin)
+                LanguagePicker()
             }
             Section("Editor") {
                 Button("Werkzeugfarben auf Standard zurücksetzen") { Settings.shared.resetStyles() }
@@ -126,7 +130,7 @@ private struct OutputTab: View {
         panel.canChooseFiles = false
         panel.canCreateDirectories = true
         panel.directoryURL = s.outputFolderURL
-        panel.prompt = "Auswählen"
+        panel.prompt = String(localized: "Auswählen")
         if panel.runModal() == .OK, let url = panel.url {
             s.outputFolder = (url.path as NSString).abbreviatingWithTildeInPath
         }
@@ -159,6 +163,53 @@ private struct DestinationsTab: View {
     }
 }
 
+/// Sprache nur für MacShot – entspricht Systemeinstellungen › Sprache & Region › Programme.
+private struct LanguagePicker: View {
+    /// Leer = Systemsprache
+    @State private var selection = LanguagePicker.stored
+    /// Sprache, mit der die laufende App gestartet wurde
+    private let active = LanguagePicker.stored
+
+    private static var stored: String {
+        let domain = UserDefaults.standard.persistentDomain(forName: Bundle.main.bundleIdentifier ?? "") ?? [:]
+        return (domain["AppleLanguages"] as? [String])?.first ?? ""
+    }
+
+    var body: some View {
+        Picker("Sprache", selection: $selection) {
+            Text("Systemsprache").tag("")
+            Text(verbatim: "Deutsch").tag("de")
+            Text(verbatim: "English").tag("en")
+        }
+        .onChange(of: selection) { _, lang in
+            if lang.isEmpty {
+                UserDefaults.standard.removeObject(forKey: "AppleLanguages")
+            } else {
+                UserDefaults.standard.set([lang], forKey: "AppleLanguages")
+            }
+        }
+        if selection != active {
+            HStack {
+                Text("Die Sprache wechselt nach einem Neustart von MacShot.")
+                    .font(.caption).foregroundStyle(.secondary)
+                Spacer()
+                Button("Jetzt neu starten") { relaunch() }
+                    .controlSize(.small)
+            }
+        }
+    }
+
+    private func relaunch() {
+        let path = Bundle.main.bundlePath
+        let task = Process()
+        task.executableURL = URL(fileURLWithPath: "/bin/sh")
+        // Wartet (höchstens 20 s), bis diese Instanz beendet ist, und startet MacShot dann neu.
+        task.arguments = ["-c", "for i in $(seq 100); do kill -0 \(ProcessInfo.processInfo.processIdentifier) 2>/dev/null || break; sleep 0.2; done; open \"$0\"", path]
+        try? task.run()
+        NSApp.terminate(nil)
+    }
+}
+
 /// Feld zum Aufnehmen eines globalen Tastenkürzels.
 struct HotKeyRecorder: View {
     @Binding var hotKey: HotKey?
@@ -168,7 +219,7 @@ struct HotKeyRecorder: View {
     var body: some View {
         HStack(spacing: 6) {
             Button(action: toggle) {
-                Text(recording ? "Kürzel drücken…" : (hotKey?.displayString ?? "Keins"))
+                Text(recording ? String(localized: "Kürzel drücken…") : (hotKey?.displayString ?? String(localized: "Keins")))
                     .frame(minWidth: 120)
             }
             if hotKey != nil && !recording {

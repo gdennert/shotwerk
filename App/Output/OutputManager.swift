@@ -135,7 +135,7 @@ final class OutputManager {
         add(.printer)
         menu.addItem(.separator())
 
-        let openWith = NSMenuItem(title: "Öffnen mit", action: nil, keyEquivalent: "")
+        let openWith = NSMenuItem(title: String(localized: "Öffnen mit"), action: nil, keyEquivalent: "")
         openWith.image = NSImage(systemSymbolName: "arrow.up.forward.app", accessibilityDescription: nil)
         openWith.submenu = openWithMenu(onChoose: { handled = true }) { [weak self] in
             self?.temporaryFile(c.image, scale: c.scale, title: c.title, date: c.date)
@@ -144,11 +144,11 @@ final class OutputManager {
 
         if let url = temporaryFile(c.image, scale: c.scale, title: c.title, date: c.date) {
             let share = NSSharingServicePicker(items: [url]).standardShareMenuItem
-            share.title = "Teilen"
+            share.title = String(localized: "Teilen")
             menu.addItem(share)
         }
         menu.addItem(.separator())
-        menu.addItem(ClosureMenuItem("Abbrechen", symbol: "xmark") {})
+        menu.addItem(ClosureMenuItem(String(localized: "Abbrechen"), symbol: "xmark") {})
 
         NSApp.activate()
         menu.popUp(positioning: nil, at: NSEvent.mouseLocation, in: nil)
@@ -181,7 +181,7 @@ final class OutputManager {
             menu.addItem(item)
         }
         if menu.items.isEmpty {
-            let none = NSMenuItem(title: "Keine Programme gefunden", action: nil, keyEquivalent: "")
+            let none = NSMenuItem(title: String(localized: "Keine Programme gefunden"), action: nil, keyEquivalent: "")
             none.isEnabled = false
             menu.addItem(none)
         }
@@ -211,7 +211,7 @@ final class OutputManager {
             didSave(url)
             return url
         } catch {
-            Alerts.error("Speichern fehlgeschlagen", "\(url.path)\n\(error.localizedDescription)")
+            Alerts.error(String(localized: "Speichern fehlgeschlagen"), "\(url.path)\n\(error.localizedDescription)")
             return nil
         }
     }
@@ -220,7 +220,7 @@ final class OutputManager {
         let s = Settings.shared
         var format = s.imageFormat
         let panel = NSSavePanel()
-        panel.title = "Bild speichern"
+        panel.title = String(localized: "Bild speichern")
         panel.canCreateDirectories = true
         panel.directoryURL = directory ?? s.outputFolderURL
         let baseName = name ?? (FileNamer.name(pattern: s.filenamePattern, title: title, date: date) as NSString).lastPathComponent
@@ -238,7 +238,7 @@ final class OutputManager {
         }
         popup.target = target
         popup.action = #selector(ActionTarget.fire(_:))
-        let label = NSTextField(labelWithString: "Format:")
+        let label = NSTextField(labelWithString: String(localized: "Format:"))
         let accessory = NSStackView(views: [label, popup])
         accessory.edgeInsets = NSEdgeInsets(top: 8, left: 16, bottom: 8, right: 16)
         panel.accessoryView = accessory
@@ -252,7 +252,7 @@ final class OutputManager {
             didSave(url)
             return url
         } catch {
-            Alerts.error("Speichern fehlgeschlagen", error.localizedDescription)
+            Alerts.error(String(localized: "Speichern fehlgeschlagen"), error.localizedDescription)
             return nil
         }
     }

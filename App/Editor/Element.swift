@@ -33,10 +33,10 @@ enum ArrowHeads: String, Codable, CaseIterable {
     case none, start, end, both
     var title: String {
         switch self {
-        case .none: return "Keine"
-        case .start: return "Anfang"
-        case .end: return "Ende"
-        case .both: return "Beide"
+        case .none: return String(localized: "Keine")
+        case .start: return String(localized: "Anfang")
+        case .end: return String(localized: "Ende")
+        case .both: return String(localized: "Beide")
         }
     }
 }
@@ -45,10 +45,10 @@ enum HighlightMode: String, Codable, CaseIterable {
     case text, area, grayscale, magnify
     var title: String {
         switch self {
-        case .text: return "Textmarker"
-        case .area: return "Bereich hervorheben"
-        case .grayscale: return "Umgebung grau"
-        case .magnify: return "Vergrößern"
+        case .text: return String(localized: "Textmarker")
+        case .area: return String(localized: "Bereich hervorheben")
+        case .grayscale: return String(localized: "Umgebung grau")
+        case .magnify: return String(localized: "HighlightMode.magnify", defaultValue: "Vergrößern")
         }
     }
 }
@@ -57,8 +57,8 @@ enum ObfuscateMode: String, Codable, CaseIterable {
     case pixelate, blur
     var title: String {
         switch self {
-        case .pixelate: return "Verpixeln"
-        case .blur: return "Weichzeichnen"
+        case .pixelate: return String(localized: "Verpixeln")
+        case .blur: return String(localized: "Weichzeichnen")
         }
     }
 }
@@ -262,18 +262,18 @@ enum Tool: String, CaseIterable {
 
     var title: String {
         switch self {
-        case .select: return "Auswählen"
-        case .rectangle: return "Rechteck"
-        case .ellipse: return "Ellipse"
-        case .line: return "Linie"
-        case .arrow: return "Pfeil"
-        case .freehand: return "Freihand"
-        case .text: return "Text"
-        case .speechBubble: return "Sprechblase"
-        case .counter: return "Nummerierung"
-        case .highlight: return "Hervorheben"
-        case .obfuscate: return "Unkenntlich machen"
-        case .crop: return "Zuschneiden"
+        case .select: return String(localized: "Auswählen")
+        case .rectangle: return String(localized: "Rechteck")
+        case .ellipse: return String(localized: "Ellipse")
+        case .line: return String(localized: "Linie")
+        case .arrow: return String(localized: "Pfeil")
+        case .freehand: return String(localized: "Freihand")
+        case .text: return String(localized: "Text")
+        case .speechBubble: return String(localized: "Sprechblase")
+        case .counter: return String(localized: "Nummerierung")
+        case .highlight: return String(localized: "Hervorheben")
+        case .obfuscate: return String(localized: "Unkenntlich machen")
+        case .crop: return String(localized: "Zuschneiden")
         }
     }
 
@@ -313,14 +313,14 @@ enum Tool: String, CaseIterable {
 
     var hint: String {
         switch self {
-        case .select: return "Objekt anklicken zum Auswählen, ziehen zum Verschieben · Doppelklick bearbeitet Text"
-        case .rectangle, .ellipse, .highlight, .obfuscate: return "Rahmen aufziehen · ⇧ für Quadrat"
-        case .line, .arrow: return "Linie ziehen · ⇧ rastet in 45°-Schritten ein"
-        case .freehand: return "Mit gedrückter Maustaste zeichnen"
-        case .text: return "Klicken oder Rahmen aufziehen, dann tippen · Esc beendet die Eingabe"
-        case .speechBubble: return "Rahmen aufziehen, dann tippen · Spitze über den Anfasser verschieben"
-        case .counter: return "Klicken setzt eine fortlaufende Nummer"
-        case .crop: return "Bereich aufziehen · ⏎ oder Doppelklick schneidet zu · Esc bricht ab"
+        case .select: return String(localized: "Objekt anklicken zum Auswählen, ziehen zum Verschieben · Doppelklick bearbeitet Text")
+        case .rectangle, .ellipse, .highlight, .obfuscate: return String(localized: "Rahmen aufziehen · ⇧ für Quadrat")
+        case .line, .arrow: return String(localized: "Linie ziehen · ⇧ rastet in 45°-Schritten ein")
+        case .freehand: return String(localized: "Mit gedrückter Maustaste zeichnen")
+        case .text: return String(localized: "Klicken oder Rahmen aufziehen, dann tippen · Esc beendet die Eingabe")
+        case .speechBubble: return String(localized: "Rahmen aufziehen, dann tippen · Spitze über den Anfasser verschieben")
+        case .counter: return String(localized: "Klicken setzt eine fortlaufende Nummer")
+        case .crop: return String(localized: "Bereich aufziehen · ⏎ oder Doppelklick schneidet zu · Esc bricht ab")
         }
     }
 }

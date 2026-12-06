@@ -44,9 +44,9 @@ enum CaptureError: LocalizedError {
 
     var errorDescription: String? {
         switch self {
-        case .noDisplay: return "Es wurde kein Bildschirm gefunden."
-        case .noWindow: return "Es wurde kein passendes Fenster gefunden."
-        case .failed: return "Das Bild konnte nicht erstellt werden."
+        case .noDisplay: return String(localized: "Es wurde kein Bildschirm gefunden.")
+        case .noWindow: return String(localized: "Es wurde kein passendes Fenster gefunden.")
+        case .failed: return String(localized: "Das Bild konnte nicht erstellt werden.")
         }
     }
 }
@@ -72,7 +72,7 @@ enum ScreenCapturer {
 
     /// Nimmt alle Bildschirme auf und sammelt die sichtbaren Fenster.
     static func snapshot() async throws -> DesktopSnapshot {
-        let frontApp = NSWorkspace.shared.frontmostApplication?.localizedName ?? "Bildschirm"
+        let frontApp = NSWorkspace.shared.frontmostApplication?.localizedName ?? String(localized: "Bildschirm")
         let content = try await SCShareableContent.excludingDesktopWindows(false, onScreenWindowsOnly: true)
         var shots: [DisplayShot] = []
         for display in content.displays {
@@ -103,7 +103,7 @@ enum ScreenCapturer {
             .sorted { rank[$0.windowID]! < rank[$1.windowID]! }
             .map { w in
                 let app = w.owningApplication?.applicationName ?? ""
-                let title = (w.title?.isEmpty == false) ? w.title! : (app.isEmpty ? "Fenster" : app)
+                let title = (w.title?.isEmpty == false) ? w.title! : (app.isEmpty ? String(localized: "Fenster") : app)
                 return WindowCandidate(window: w, frame: toAppKit(w.frame), title: title, appName: app)
             }
     }
